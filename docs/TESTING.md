@@ -7,7 +7,7 @@ bash ./gradlew assembleDebug testDebugUnitTest lintDebug
 node tools/test-js.mjs
 ```
 
-Use gradlew.bat on Windows. Java tests use small synthetic metadata fixtures in app/src/test/resources/. The JavaScript suites use Node's standard library only. The 2.7.0 baseline passed 62 JVM tests and seven JavaScript suites; Android lint reported zero errors and 13 warnings. Portrait-orientation/JavaScript warnings include intentional app behavior.
+Use gradlew.bat on Windows. Java tests use small synthetic metadata fixtures in app/src/test/resources/. The JavaScript suites use Node's standard library only. The 2.8.1 source passed 66 JVM tests and nine JavaScript suites; Android lint reported zero errors. Portrait-orientation/JavaScript warnings include intentional app behavior.
 
 ## Recorded runtime verification
 
@@ -36,3 +36,18 @@ Physical ARM hardware, API 26 runtime behavior, long 4K/60 exports, storage exha
 ## Release packaging verification — 2.7.1
 
 Release and debug variants are built separately. Signing, manifest flags, WebView debugging behavior and a release launch are checked in addition to the existing JVM/JavaScript suites. Release packaging keeps minification disabled to preserve the tested editor/native behavior. See RELEASE.md.
+
+## OCR/camera verification — 2.8.1
+
+On the x86_64 emulator with networking disabled, checks covered English/Slovak recognition and bounded local JPEG previews. Actual UI checks covered Camera permission denial/retry/grant, the in-app preview/capture, automatic return with a visible photo and OCR text, image selection through DocumentsUI, photo zoom and camera cancel preserving the previous result. Activity recreation was exercised during processing, a pending picker and pending camera return. See verification-2.8.1/.
+
+The dependency-free ocr-ui suite checks photo display, text escaping, external-image URL rejection, editing/copy/clear, photo removal and bounded zoom. speed-input covers numeric video/audio speed selections and rollback. Version 2.8.0 recorded live Tenor/Giphy/direct MP4 and public YouTube imports, audio-only output, cancellation and a decoded 2x export. These services were not re-downloaded for the camera-only fix. See verification-2.8/results.json.
+
+The optional self-contained OCR instrumentation modes are:
+
+```sh
+adb shell am instrument -w -e feature ocr sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
+adb shell am instrument -w -e feature ocr-lifecycle sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
+```
+
+Install the debug app/test APK on a disposable emulator first. These modes generate their own synthetic image and do not need the audio-range fixture. The lifecycle test launches/recreates activities and resets the test app's activity task. Camera hardware/permission behavior still needs UI/device checks. Always select the intended disposable emulator serial when several devices are connected.

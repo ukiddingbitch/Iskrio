@@ -3,6 +3,8 @@
 <link rel="stylesheet" href="studio-workspace.css"></head>
 <body>
 <svg class="symbols" aria-hidden="true"><defs>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="m13 2-4 7-7 2 6 4-1 7 6-4 6 3-1-7 4-5-7-1z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol>
@@ -30,10 +32,10 @@
 <div id="app">
 
 <main id="main"></main>
-<nav id="nav" aria-label="Main navigation"><button data-page="meme-start"><svg><use href="#i-image"/></svg><span>MEME</span></button><button data-page="home"><svg><use href="#i-folder"/></svg><span>My creations</span></button><button data-page="gif-start"><svg><use href="#i-play"/></svg><span>GIF</span></button><button data-page="templates"><svg><use href="#i-grid"/></svg><span>Templates</span></button></nav>
+<nav id="nav" aria-label="Main navigation"><button data-page="meme-start"><svg><use href="#i-image"/></svg><span>MEME</span></button><button data-page="home"><svg><use href="#i-folder"/></svg><span>My creations</span></button><button data-page="gif-start"><svg><use href="#i-play"/></svg><span>GIF</span></button><button data-page="text-start"><svg><use href="#i-search"/></svg><span>Text</span></button><button data-page="templates"><svg><use href="#i-grid"/></svg><span>Templates</span></button></nav>
 </div>
 <div id="modal" class="modal" hidden><div class="scrim" data-action="close-modal"></div><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="handle"></div><div class="sheet-head"><h2 id="modal-title"></h2><button class="icon-button" data-action="close-modal" aria-label="Close"><svg><use href="#i-close"/></svg></button></div><div id="modal-body"></div></section></div>
 <div id="toast" role="status"></div><div id="busy" hidden><div class="spinner"></div><strong id="busy-text">Preparing…</strong><div id="busy-internet" hidden></div><button id="cancel-operation" class="secondary" data-action="cancel-operation" hidden>Cancel</button></div>
 <input type="file" id="file-input" hidden>
-<script src="gif-codec.js"></script><script src="templates.js"></script><script src="studio-core.js"></script><script src="studio-edit.js"></script><script src="app.js"></script><script src="studio-ui.js"></script><script src="studio-crop.js"></script><script src="studio-subtitles.js"></script><script src="studio-timeline.js"></script><script src="studio-track-menus.js"></script><script src="studio-live.js"></script><script src="studio-tracks.js"></script><script src="studio-workspace.js"></script>
+<script src="gif-codec.js"></script><script src="templates.js"></script><script src="studio-core.js"></script><script src="studio-edit.js"></script><script src="ocr.js"></script><script src="app.js"></script><script src="studio-ui.js"></script><script src="studio-crop.js"></script><script src="studio-subtitles.js"></script><script src="studio-timeline.js"></script><script src="studio-track-menus.js"></script><script src="studio-live.js"></script><script src="studio-tracks.js"></script><script src="studio-workspace.js"></script>
 </body></html>

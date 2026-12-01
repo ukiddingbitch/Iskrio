@@ -2,7 +2,7 @@
 
 - Name: `iskrio`
 - Visibility: **Public**
-- Description: An offline-first Android studio for memes, GIFs, video and audio editing. Multitrack timelines, local exports, no ads, no accounts and no AI.
+- Description: An offline-first Android studio for memes, GIFs, video, audio and photo-to-text. Multitrack editing, local OCR and exports, with optional media imports.
 - Homepage: leave blank until a real project website exists.
 
 ## Topics
@@ -10,7 +10,7 @@
 GitHub supports at most 20 topics. These 20 use lowercase letters and hyphens:
 
 ```text
-android, android-app, offline-first, video-editor, video-editing, meme-generator, gif-editor, gif-maker, image-editor, audio-editor, timeline-editor, ffmpeg, ffmpegkit, java, javascript, android-webview, privacy, open-source, multimedia, creative-tools
+android, android-app, offline-first, video-editor, video-editing, meme-generator, gif-editor, gif-maker, image-editor, audio-editor, timeline-editor, ffmpeg, ffmpegkit, java, javascript, android-webview, privacy, open-source, ocr, youtube-downloader
 ```
 
 [GitHub topic rules](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics)
@@ -21,4 +21,4 @@ Create an empty public repository named `iskrio`. Do not generate another README
 
 The ZIP is a transport copy: extract it and commit the source files, rather than committing the ZIP itself. Build outputs, SDK paths, IDE caches and signing keys are intentionally omitted. The sibling release-assets folder is for release attachments, not normal Git commits.
 
-For a binary release, build/review with the current source and your signing key, attach the APK and matching source access/native archive, and preserve notices. The new 2.7.1 APK is release-signed with debugging disabled. The older 2.7.0 APK is debug-signed. Preserve the release key for future updates; see RELEASE.md. No repository, release or external upload has been created automatically.
+For a binary release, build/review with the current source and your signing key, attach the APK and matching source access/native archive, and preserve notices. The historical 2.7.1 APK was release-signed with debugging disabled; 2.7.0 was debug-signed. This 2.8.1 source update is not a new signed APK release. Preserve the release key for future updates; see RELEASE.md. No repository, release or external upload has been created automatically.

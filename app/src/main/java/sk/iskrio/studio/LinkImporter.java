@@ -21,6 +21,7 @@ final class LinkImporter implements AutoCloseable {
     private volatile Call currentCall;
     private volatile boolean cancelled,closed;private volatile long audioReceived,audioSourceSize;
     private long deadline;
+    private volatile YouTubeExtractor youtube;
     LinkImporter(){this(()->false);}
     LinkImporter(BooleanSupplier internetAccess){
         this.internetAccess=internetAccess;
@@ -30,12 +31,12 @@ final class LinkImporter implements AutoCloseable {
             .connectionSpecs(Collections.singletonList(ConnectionSpec.MODERN_TLS))
             .connectTimeout(15,TimeUnit.SECONDS).readTimeout(20,TimeUnit.SECONDS).callTimeout(600,TimeUnit.SECONDS).build();
     }
-    void cancel(){cancelled=true;Call call=currentCall;if(call!=null)call.cancel();}
+    void cancel(){cancelled=true;YouTubeExtractor extractor=youtube;if(extractor!=null)extractor.close();Call call=currentCall;if(call!=null)call.cancel();}
     boolean isCancelled(){return cancelled;}
     long audioBytesReceived(){return audioReceived;}
     long audioSourceSize(){return audioSourceSize;}
     int connectionCount(){return client.connectionPool().connectionCount();}
-    @Override public synchronized void close(){if(closed)return;closed=true;Call call=currentCall;if(call!=null)call.cancel();client.dispatcher().cancelAll();client.connectionPool().evictAll();client.dispatcher().executorService().shutdown();currentCall=null;}
+    @Override public synchronized void close(){if(closed)return;closed=true;YouTubeExtractor extractor=youtube;if(extractor!=null)extractor.close();Call call=currentCall;if(call!=null)call.cancel();client.dispatcher().cancelAll();client.connectionPool().evictAll();client.dispatcher().executorService().shutdown();currentCall=null;}
     private void begin(){begin(90);}
     private void begin(int seconds){if(closed||cancelled)throw new CancellationException();if(!internetAccess.getAsBoolean())throw new IllegalArgumentException("Internet access is off.");deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(seconds);}
     private void check(){if(cancelled||closed||!internetAccess.getAsBoolean())throw new CancellationException();if(System.nanoTime()>deadline)throw new IllegalArgumentException("The download timed out. Try again.");}
@@ -76,6 +77,7 @@ final class LinkImporter implements AutoCloseable {
     JSONObject resolve(String source,String token)throws Exception {
         begin();
         HttpUrl url=SafeUrlPolicy.parse(source);
+        if(YouTubeUrl.host(url))return new JSONObject().put("items",new JSONArray().put(candidate(YouTubeUrl.canonical(source),"YouTube video","video")));
         if(url.host().equals("t.co"))try(Response response=get(url,"*/*",true)){url=SafeUrlPolicy.parse(response.request().url().toString());}
         if(!SafeUrlPolicy.isX(url)){
             try(Response response=get(url,"text/html, application/xhtml+xml, image/*, video/*, application/octet-stream;q=0.8",true)){
@@ -167,6 +169,28 @@ final class LinkImporter implements AutoCloseable {
             }
             mediaType(file);check();complete=true;return file;
         }finally{currentCall=null;if(!complete)file.delete();}
+    }
+    File downloadYouTube(Context context,String source,boolean audioOnly,IntConsumer progress,Runnable networkFinished)throws Exception {
+        begin(900);YouTubeExtractor extractor=new YouTubeExtractor();youtube=extractor;
+        java.util.List<File> downloaded=new ArrayList<>();File result=null;boolean complete=false;
+        try{
+            JSONObject info=extractor.extract(context,source,audioOnly,()->!cancelled&&!closed&&internetAccess.getAsBoolean());check();
+            JSONArray formats=info.optJSONArray("requested_formats");if(formats==null)formats=new JSONArray().put(info);
+            if(formats.length()<1||formats.length()>2)throw new IOException("YouTube returned unsupported media tracks.");
+            long total=0;
+            for(int i=0;i<formats.length();i++){
+                String url=formats.getJSONObject(i).getString("url");HttpUrl parsed=SafeUrlPolicy.parse(url);
+                if(!(parsed.host().equals("googlevideo.com")||parsed.host().endsWith(".googlevideo.com")))throw new IOException("Unexpected YouTube media host.");
+                final int part=i,count=formats.length();File file=download(context,url,n->progress.accept(n<0?-1:(part*100+n)/count));downloaded.add(file);total+=file.length();if(total>MediaLimits.VIDEO_BYTES)throw new IOException("This video exceeds the 1 GB import limit.");
+            }
+            check();networkFinished.run(); // Kill extractor, close sockets and disable the gate before local muxing.
+            if(cancelled)throw new CancellationException();
+            if(downloaded.size()==1){result=downloaded.get(0);complete=true;return result;}
+            File folder=new File(context.getCacheDir(),"link-imports");result=new File(folder,UUID.randomUUID()+".media");
+            com.arthenica.ffmpegkit.FFmpegSession session=com.arthenica.ffmpegkit.FFmpegKit.executeWithArguments(new String[]{"-hide_banner","-nostdin","-y","-loglevel","error","-protocol_whitelist","file,pipe","-i",downloaded.get(0).getAbsolutePath(),"-protocol_whitelist","file,pipe","-i",downloaded.get(1).getAbsolutePath(),"-map","0:v:0","-map","1:a:0","-c","copy","-movflags","+faststart","-f","mp4",result.getAbsolutePath()});
+            if(cancelled)throw new CancellationException();if(!com.arthenica.ffmpegkit.ReturnCode.isSuccess(session.getReturnCode())||result.length()==0)throw new IOException("Could not combine the YouTube video and audio.");
+            complete=true;return result;
+        }finally{extractor.close();youtube=null;for(File file:downloaded)if(!complete||!file.equals(result))file.delete();if(!complete&&result!=null)result.delete();}
     }
     static String mediaType(File file)throws IOException {
         byte[] h=new byte[32];int n;try(InputStream in=new FileInputStream(file)){n=in.read(h);}return mediaType(h,n);

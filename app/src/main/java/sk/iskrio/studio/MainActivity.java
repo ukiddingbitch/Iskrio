@@ -17,6 +17,11 @@ import java.util.concurrent.*;
 /** Local editor; network access is confined to explicit, short-lived import sessions. */
 public final class MainActivity extends Activity {
     private WebView web;
+    private final OcrEngine ocrEngine=new OcrEngine();
+    private File cameraPhoto;
+    private boolean ocrPickerOpen;
+    private boolean webReady;
+    private JSONObject pendingOcrResult;
     private final java.util.concurrent.atomic.AtomicBoolean cancelExtraction=new java.util.concurrent.atomic.AtomicBoolean();
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private String importKind="image", pendingName, pendingMime;
@@ -34,16 +39,19 @@ public final class MainActivity extends Activity {
     private VideoExporter.Listener videoExportListener;
     private final java.util.concurrent.atomic.AtomicBoolean internetAccess=new java.util.concurrent.atomic.AtomicBoolean(false);
     private final java.util.concurrent.atomic.AtomicReference<LinkImporter> linkImport=new java.util.concurrent.atomic.AtomicReference<>();
-    private static final int PICK=41, SAVE=42, MAX_INPUT=40*1024*1024;
+    private static final int PICK=41, SAVE=42, OCR_CAMERA=43, MAX_INPUT=40*1024*1024;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        worker.execute(()->{FrameStore.cleanupUnused(this);LinkImporter.cleanup(this);VideoSource.cleanup(this);VideoStore.cleanup(this);VideoExporter.cleanup(this);StudioMedia.cleanup(this);StudioPreviewCache.cleanup(this);StudioTrackFrames.cleanup(this,false);});
+        if(state!=null){if(state.getBoolean("ocrPicking")){importKind="ocr";ocrPickerOpen=true;importBusy=true;}String name=state.getString("ocrCamera");if(name!=null&&name.matches("capture-[A-Za-z0-9-]+\\.jpg")){cameraPhoto=new File(getCacheDir(),"ocr-camera/"+name);importBusy=true;}}
+        worker.execute(()->{File[] oldPhotos=new File(getCacheDir(),"ocr-camera").listFiles();if(oldPhotos!=null)for(File photo:oldPhotos)if(!photo.equals(cameraPhoto)&&System.currentTimeMillis()-photo.lastModified()>86400000L)photo.delete();FrameStore.cleanupUnused(this);LinkImporter.cleanup(this);VideoSource.cleanup(this);VideoStore.cleanup(this);VideoExporter.cleanup(this);StudioMedia.cleanup(this);StudioPreviewCache.cleanup(this);StudioTrackFrames.cleanup(this,false);});
         web=new WebView(this); web.setBackgroundColor(Color.rgb(20,27,35));
         WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)!=0);
         WebSettings s=web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setBlockNetworkLoads(true);
         s.setMediaPlaybackRequiresUserGesture(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         web.setWebViewClient(new WebViewClient(){
+            @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon){webReady=false;}
+            @Override public void onPageFinished(WebView view,String url){webReady=true;deliverOcrResult();}
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r){
                 Uri u=r.getUrl();
                 if("https".equals(u.getScheme()) && "app.iskrio.local".equals(u.getHost())) {
@@ -68,7 +76,7 @@ public final class MainActivity extends Activity {
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,()->web.evaluateJavascript("window.handleBack()",null));
     }
     private WebResourceResponse empty(){return new WebResourceResponse("text/plain","UTF-8",new ByteArrayInputStream(new byte[0]));}
-    private void js(String name,Object value){String json=value instanceof JSONObject || value instanceof JSONArray?value.toString():JSONObject.quote(String.valueOf(value));runOnUiThread(()->{if(web!=null)web.evaluateJavascript("window."+name+"("+json+")",null);});}
+    private void js(String name,Object value){String json=value instanceof JSONObject || value instanceof JSONArray?value.toString():JSONObject.quote(String.valueOf(value));runOnUiThread(()->{if(web!=null)web.evaluateJavascript("if(typeof window."+name+"===\"function\")window."+name+"("+json+")",null);});}
     private void error(String msg){js("nativeError",msg);}
     private void publishInternet(String reason){try{js("nativeInternetAccess",new JSONObject().put("enabled",internetAccess.get()).put("reason",reason));}catch(JSONException ignored){}}
     private synchronized void setInternetAccess(boolean enabled){
@@ -115,12 +123,12 @@ public final class MainActivity extends Activity {
         }
         @JavascriptInterface public void downloadLinkAudio(String source){
             LinkImporter task=beginLink();if(task==null)return;importBusy=true;
-            worker.execute(()->{File file=null;try{file=task.downloadAudio(MainActivity.this,source,percent->{if(linkImport.get()==task)js("nativeLinkProgress",percent);});finishDownloadNetwork(task);if(task.isCancelled())throw new CancellationException();JSONObject info=StudioMedia.importMedia(MainActivity.this,Uri.fromFile(file),true,percent->{if(task.isCancelled())throw new CancellationException();});if(linkImport.compareAndSet(task,null))js("nativeStudioMedia",new JSONObject().put("kind","audio").put("items",new JSONArray().put(info)));}catch(Throwable e){linkFailure(task,e);}finally{task.close();if(file!=null)file.delete();importBusy=false;}});
+            worker.execute(()->{File file=null;try{file=YouTubeUrl.host(SafeUrlPolicy.parse(source))?task.downloadYouTube(MainActivity.this,source,true,percent->{if(linkImport.get()==task)js("nativeLinkProgress",percent);},()->finishDownloadNetwork(task)):task.downloadAudio(MainActivity.this,source,percent->{if(linkImport.get()==task)js("nativeLinkProgress",percent);});finishDownloadNetwork(task);if(task.isCancelled())throw new CancellationException();JSONObject info=StudioMedia.importMedia(MainActivity.this,Uri.fromFile(file),true,percent->{if(task.isCancelled())throw new CancellationException();});if(linkImport.compareAndSet(task,null))js("nativeStudioMedia",new JSONObject().put("kind","audio").put("items",new JSONArray().put(info)));}catch(Throwable e){linkFailure(task,e);}finally{task.close();if(file!=null)file.delete();importBusy=false;}});
         }
         @JavascriptInterface public void downloadLinkMedia(String source){
             LinkImporter task=beginLink();if(task==null)return;
             worker.execute(()->{File file=null;boolean keep=false;try{
-                file=task.download(MainActivity.this,source,progress->{if(linkImport.get()==task)js("nativeLinkProgress",progress);});
+                file=YouTubeUrl.host(SafeUrlPolicy.parse(source))?task.downloadYouTube(MainActivity.this,source,false,progress->{if(linkImport.get()==task)js("nativeLinkProgress",progress);},()->finishDownloadNetwork(task)):task.download(MainActivity.this,source,progress->{if(linkImport.get()==task)js("nativeLinkProgress",progress);});
                 finishDownloadNetwork(task); // Gate off and connections closed before local decoding.
                 if(task.isCancelled())throw new CancellationException();
                 String mime=LinkImporter.mediaType(file);JSONObject media=new JSONObject().put("mime",mime);String kind;
@@ -217,15 +225,30 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void studioRecordStop(){runOnUiThread(()->stopStudioRecording(true));}
 
         @JavascriptInterface public void finishApp(){runOnUiThread(()->finish());}
+        @JavascriptInterface public void captureText(){runOnUiThread(()->{
+            if(importBusy||pendingExport!=null||pendingExportFile!=null||videoExportBusy||extractionRunning){error("Finish the current operation first.");return;}
+            setInternetAccess(false);
+            try{
+                File dir=new File(getCacheDir(),"ocr-camera");if(!dir.isDirectory()&&!dir.mkdirs())throw new IOException();
+                cameraPhoto=File.createTempFile("capture-",".jpg",dir);
+                Intent capture=new Intent(MainActivity.this,TextCameraActivity.class);
+                capture.putExtra("photoName",cameraPhoto.getName());
+                importBusy=true;startActivityForResult(capture,OCR_CAMERA);
+            }catch(ActivityNotFoundException e){clearCameraPhoto();importBusy=false;error("The camera is unavailable. Import a photo instead.");}
+            catch(Exception e){clearCameraPhoto();importBusy=false;error("Could not open the camera. Import a photo instead.");}
+        });}
+        @JavascriptInterface public void cancelOcr(){ocrEngine.cancel();}
+        @JavascriptInterface public void copyOcrText(String text){runOnUiThread(()->{if(text!=null&&text.length()<=100000)((android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Recognized text",text));});}
         @JavascriptInterface public void pick(String kind){runOnUiThread(()->{
             if(importBusy || pendingExport!=null || pendingExportFile!=null || videoExportBusy || extractionRunning){error("Finish the previous file selection first.");return;}
-            importKind=kind; importBusy=true;
+            if(kind.equals("ocr"))setInternetAccess(false);
+            importKind=kind; importBusy=true;ocrPickerOpen=kind.equals("ocr");
             Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);
             i.setType(kind.equals("audio")?"*/*":kind.equals("studio")||kind.equals("pip")?"*/*":kind.equals("animation")?"*/*":kind.equals("video")?"video/*":kind.equals("backup")||kind.equals("subtitles")?"*/*":"image/*");
             if(kind.equals("animation"))i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/gif","video/*"});
             if(kind.equals("studio")||kind.equals("pip"))i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"video/*","image/*"});if(kind.equals("audio"))i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"audio/*","video/*"});
             i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,kind.equals("frames")||kind.equals("collage")||kind.equals("studio")||kind.equals("audio"));
-            try{startActivityForResult(i,PICK);}catch(Exception e){importBusy=false;error("The system file picker is unavailable.");}
+            try{startActivityForResult(i,PICK);}catch(Exception e){ocrPickerOpen=false;importBusy=false;error("The system file picker is unavailable.");}
         });}
         @JavascriptInterface public void saveOriginalGif(String name,String frame){
             worker.execute(()->{try{
@@ -283,6 +306,10 @@ public final class MainActivity extends Activity {
     private Bitmap scale(Bitmap b,int max){float s=Math.min(1f,max/(float)Math.max(b.getWidth(),b.getHeight()));return s==1?b:Bitmap.createScaledBitmap(b,Math.max(1,(int)(b.getWidth()*s)),Math.max(1,(int)(b.getHeight()*s)),true);}
     private String dataUrl(Bitmap b,String mime){ByteArrayOutputStream o=new ByteArrayOutputStream();b.compress(mime.equals("image/png")?Bitmap.CompressFormat.PNG:Bitmap.CompressFormat.JPEG,90,o);return "data:"+mime+";base64,"+Base64.encodeToString(o.toByteArray(),Base64.NO_WRAP);}
     @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);
+        if(request==OCR_CAMERA){File photo=cameraPhoto;cameraPhoto=null;
+            if(result!=RESULT_OK||photo==null||!photo.isFile()||photo.length()==0){if(photo!=null)photo.delete();importBusy=false;String message=data==null?null:data.getStringExtra("cameraError");if(message!=null)error(message);else js("nativeCancelled","camera");return;}
+            recognizeText(Uri.fromFile(photo),photo);return;}
+        if(request==PICK&&importKind.equals("ocr")){ocrPickerOpen=false;if(result!=RESULT_OK||data==null||data.getData()==null){importBusy=false;js("nativeCancelled","pick");return;}recognizeText(data.getData(),null);return;}
         if(request==SAVE){byte[] bytes=pendingExport;File file=pendingExportFile;String exportName=pendingName;pendingExport=null;pendingExportFile=null;if(result!=RESULT_OK||data==null){if(file!=null)file.delete();js("nativeCancelled","save");return;}Uri u=data.getData();worker.execute(()->{try{try(OutputStream out=getContentResolver().openOutputStream(u,"wt")){if(out==null)throw new IOException();if(file!=null){try(InputStream in=new FileInputStream(file)){byte[] buffer=new byte[65536];int n;while((n=in.read(buffer))!=-1)out.write(buffer,0,n);}}else out.write(bytes);out.flush();}
             String actualName=exportName;try(android.database.Cursor cursor=getContentResolver().query(u,new String[]{android.provider.OpenableColumns.DISPLAY_NAME},null,null,null)){if(cursor!=null&&cursor.moveToFirst()&&!cursor.isNull(0))actualName=cursor.getString(0);}catch(Exception ignored){}js("nativeSaved",actualName);
         }catch(Exception e){error("Saving failed. Try a different location.");}finally{if(file!=null)file.delete();}});}
@@ -324,9 +351,23 @@ public final class MainActivity extends Activity {
         }catch(CancellationException e){js("nativeCancelled","pick");}catch(Exception e){error(e.getMessage()==null?"Could not import this media.":e.getMessage());}
         finally{if(temp!=null)temp.delete();if(gif)releaseLinkSource(value);importBusy=false;}});
     }
+    private void recognizeText(Uri uri,File temporary){
+        importBusy=true;ocrEngine.reset();js("nativeOcrStarted", "ok");
+        worker.execute(()->{try{
+            OcrEngine.Result recognized=ocrEngine.recognizeImage(this,uri,preview->js("nativeOcrImage",preview));
+            JSONObject result=new JSONObject().put("text",recognized.text).put("image",recognized.image);
+            runOnUiThread(()->{pendingOcrResult=result;deliverOcrResult();});
+        }catch(CancellationException e){js("nativeCancelled","process");}
+        catch(OutOfMemoryError e){error("This image is too large to read. Try a smaller photo.");}
+        catch(Exception e){error(e.getMessage()==null?"Could not read this photo. Try a clearer image.":e.getMessage());}
+        finally{importBusy=false;if(temporary!=null)temporary.delete();}});
+    }
+    private void deliverOcrResult(){if(webReady&&pendingOcrResult!=null){JSONObject result=pendingOcrResult;pendingOcrResult=null;js("nativeOcrResult",result);}}
+    private void clearCameraPhoto(){if(cameraPhoto!=null){cameraPhoto.delete();cameraPhoto=null;}}
+    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putBoolean("ocrPicking",ocrPickerOpen);if(cameraPhoto!=null)out.putString("ocrCamera",cameraPhoto.getName());}
     private void stopStudioRecording(boolean keep){if(recorder==null)return;recordingHandler.removeCallbacksAndMessages(null);try{recorder.stop();}catch(Exception e){keep=false;}recorder.release();recorder=null;File file=recordingFile;recordingFile=null;try{js("nativeStudioRecording",new JSONObject().put("recording",false).put("elapsedMs",0));}catch(JSONException ignored){}if(keep&&file!=null)worker.execute(()->{try{JSONObject info=StudioMedia.importMedia(this,Uri.fromFile(file),true,percent->{});js("nativeStudioMedia",new JSONObject().put("kind","audio").put("items",new JSONArray().put(info)));}catch(Exception e){error("Could not keep this recording. Record at least one second.");}finally{file.delete();}});else if(file!=null)file.delete();}
     @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);if(request==63){if(results.length>0&&results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED)startStudioRecording();else error("Microphone access was not granted. You can still import audio files.");}}
     @Override public void onBackPressed(){web.evaluateJavascript("window.handleBack()",null);}
     @Override protected void onStop(){setInternetAccess(false);if(recorder!=null)stopStudioRecording(true);super.onStop();}
-    @Override protected void onDestroy(){internetAccess.set(false);if(studioEngine!=null)studioEngine.cancel();if(recorder!=null)stopStudioRecording(false);if(videoExporter!=null)videoExporter.destroy();if(readyVideoFile!=null)readyVideoFile.delete();LinkImporter task=linkImport.get();if(task!=null)task.cancel();cancelExtraction.set(true);if(!extractionRunning)releaseLinkFile();worker.shutdown();if(web!=null){web.removeJavascriptInterface("Android");web.destroy();web=null;}super.onDestroy();}
+    @Override protected void onDestroy(){ocrEngine.cancel();if(isFinishing())clearCameraPhoto();internetAccess.set(false);if(studioEngine!=null)studioEngine.cancel();if(recorder!=null)stopStudioRecording(false);if(videoExporter!=null)videoExporter.destroy();if(readyVideoFile!=null)readyVideoFile.delete();LinkImporter task=linkImport.get();if(task!=null)task.cancel();cancelExtraction.set(true);if(!extractionRunning)releaseLinkFile();worker.shutdown();if(web!=null){web.removeJavascriptInterface("Android");web.destroy();web=null;}super.onDestroy();}
 }

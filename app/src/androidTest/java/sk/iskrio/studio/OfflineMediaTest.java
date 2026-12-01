@@ -8,9 +8,9 @@ import java.nio.file.Files;
 
 /** Device regression for partial, audio-only demuxing. Optional public-HTTPS integration input. */
 public final class OfflineMediaTest extends android.app.Instrumentation {
- private String url;
- @Override public void onCreate(Bundle arguments){super.onCreate(arguments);url=arguments==null?null:arguments.getString("audioUrl");start();}
- @Override public void onStart(){Bundle result=new Bundle();File out=null;LinkImporter task=null;try{
+ private String url,feature,mediaUrl;
+ @Override public void onCreate(Bundle arguments){super.onCreate(arguments);url=arguments==null?null:arguments.getString("audioUrl");feature=arguments==null?null:arguments.getString("feature");mediaUrl=arguments==null?null:arguments.getString("mediaUrl");start();}
+ @Override public void onStart(){if(feature!=null){Bundle b=new Bundle();try{JSONObject report=feature.equals("ocr-lifecycle")?OcrLifecycleChecks.run(this):FeatureChecks.run(getTargetContext(),feature,mediaUrl);b.putString("report",report.toString());finish(Activity.RESULT_OK,b);}catch(Throwable e){b.putString("error",e.toString());android.util.Log.e("IskrioFeatureTest","failed",e);finish(Activity.RESULT_CANCELED,b);}return;}Bundle result=new Bundle();File out=null;LinkImporter task=null;try{
   final long[] bytes={0};long sourceSize;JSONObject report=new JSONObject();
   if(url!=null){task=new LinkImporter(()->true);out=task.downloadAudio(getTargetContext(),url,p->{});sourceSize=task.audioSourceSize();bytes[0]=task.audioBytesReceived();task.close();if(task.connectionCount()!=0)throw new AssertionError("Network connections remained open.");report.put("network",true);}
   else{File input=new File(getTargetContext().getCacheDir(),"Iskrio25-range.mp4");sourceSize=input.length();out=File.createTempFile("range-audio-",".m4a",getTargetContext().getCacheDir());try(RandomAccessFile file=new RandomAccessFile(input,"r")){final RemoteAudioSource.Reader reader=(offset,length)->{synchronized(file){byte[] data=new byte[length];file.seek(offset);file.readFully(data);bytes[0]+=length;return data;}};AudioOnlyDownload.copyRanges(sourceSize,reader,out,p->{},()->{});}if(bytes[0]>=sourceSize/2)throw new AssertionError("Audio-only demux read too much video data: "+bytes[0]+" / "+sourceSize);report.put("network",false);}
