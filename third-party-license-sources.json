@@ -1,0 +1,74 @@
+{
+  "ocr/TESSERACT.txt": {
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tesseract/5.5.1/LICENSE",
+    "bytes": 11358
+  },
+  "ocr/LEPTONICA.txt": {
+    "url": "https://raw.githubusercontent.com/DanBloomberg/leptonica/1.85.0/leptonica-license.txt",
+    "bytes": 1521
+  },
+  "ocr/PNG.txt": {
+    "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.48/LICENSE",
+    "bytes": 5345
+  },
+  "ytdlp/WRAPPER-GPL-3.0.txt": {
+    "url": "https://raw.githubusercontent.com/yausername/youtubedl-android/0.18.1/LICENSE",
+    "bytes": 35149
+  },
+  "ytdlp/YT-DLP.txt": {
+    "url": "https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.11.23/LICENSE",
+    "bytes": 1211
+  },
+  "ytdlp/EJS.txt": {
+    "url": "https://raw.githubusercontent.com/yt-dlp/ejs/master/LICENSE",
+    "bytes": 1212
+  },
+  "ytdlp/PYTHON.txt": {
+    "url": "https://raw.githubusercontent.com/python/cpython/3.12/LICENSE",
+    "bytes": 13936
+  },
+  "ytdlp/QUICKJS.txt": {
+    "url": "https://raw.githubusercontent.com/bellard/quickjs/master/LICENSE",
+    "bytes": 1130
+  },
+  "ytdlp/OPENSSL.txt": {
+    "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.0/LICENSE.txt",
+    "bytes": 10175
+  },
+  "ytdlp/NCURSES.txt": {
+    "url": "https://raw.githubusercontent.com/mirror/ncurses/master/COPYING",
+    "bytes": 1447
+  },
+  "ytdlp/LIBFFI.txt": {
+    "url": "https://raw.githubusercontent.com/libffi/libffi/master/LICENSE",
+    "bytes": 1132
+  },
+  "ytdlp/EXPAT.txt": {
+    "url": "https://raw.githubusercontent.com/libexpat/libexpat/R_2_7_1/expat/COPYING",
+    "bytes": 1144
+  },
+  "ytdlp/XZ.txt": {
+    "url": "https://raw.githubusercontent.com/tukaani-project/xz/v5.8.1/COPYING",
+    "bytes": 3119
+  },
+  "ytdlp/ZLIB.txt": {
+    "url": "https://raw.githubusercontent.com/madler/zlib/v1.3.1/LICENSE",
+    "bytes": 1002
+  },
+  "ytdlp/BZIP2.txt": {
+    "url": "https://raw.githubusercontent.com/libarchive/bzip2/bzip2-1.0.8/LICENSE",
+    "bytes": 1896
+  },
+  "ytdlp/READLINE-GPL-3.0.txt": {
+    "url": "https://raw.githubusercontent.com/gnu-mirror-unofficial/readline/master/COPYING",
+    "bytes": 35147
+  },
+  "ytdlp/GDBM-GPL-3.0.txt": {
+    "url": "https://raw.githubusercontent.com/gnu-mirror-unofficial/gdbm/master/COPYING",
+    "bytes": 35072
+  },
+  "ytdlp/LIBCXX.txt": {
+    "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-20.1.0/libcxx/LICENSE.TXT",
+    "bytes": 16703
+  }
+}

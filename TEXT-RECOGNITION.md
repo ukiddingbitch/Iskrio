@@ -1,0 +1,13 @@
+# Local text recognition
+
+Text is the fourth swipe page: MEME, My creations, GIF, Text. Templates remains available in the bottom navigation. Import image uses ACTION_OPEN_DOCUMENT for one image; Take photo opens a private in-app CameraX activity. CAMERA is requested at runtime when the user opens Take photo; permission denial returns to Text with a clear message. No microphone or storage permission is needed for photos. There is no dependency on an installed camera app and no file provider or external URI grant for capture. CameraX owns preview and capture through the activity lifecycle; the camera releases when that activity stops. Captures are deleted after processing/cancellation; abandoned files older than a day are cleaned at startup.
+
+The selected or captured source image remains visible above the editable result. Tap it for a larger viewer with 100–400% zoom. Remove photo discards the preview without clearing the text; Clear text keeps the image. Preview JPEGs are prepared locally, normalized for orientation, bounded to 1600 pixels and 700 KiB, and held in memory. Full originals are not saved to the gallery. No preview or OCR text is added to project backups. The library stores only the language models; photo/result content is transient.
+
+An open document picker is tracked separately from OCR processing. Recreating the main activity during processing cancels the old operation and leaves new imports available. A pending picker/camera result restores only the pending selection state and private capture filename.
+
+OCR uses Tesseract4Android 4.9.0, Tesseract 5.5.1 and bundled tessdata_fast Slovak + English models. Exact model commit, hashes, upstream URLs and license are in ocr-assets.json and bundled notices. No network access, telemetry or runtime language download is used. Importing a photo explicitly disables the app's network gate.
+
+Images are limited to 40 MiB, decoded on a worker, normalized for EXIF orientation, and downsampled to at most 3072 pixels on the longest side and six million pixels. Cancellation stops interruptible recognition; native resources and temporary images are released. Results are editable/copyable plain text, held in memory for the current session, not persisted in the project library. Background/restart does not upload data. Closing the app can discard the result; copy anything you want to keep.
+
+Text detection is probabilistic. Printed, sharply focused, well-lit English/Slovak text is the supported baseline. Handwriting, unusual layouts, blurred photos and other scripts can produce incomplete results. The editable result is intentional.

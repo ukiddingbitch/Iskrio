@@ -1,0 +1,9 @@
+package sk.iskrio.studio;
+import org.junit.Test;
+import static org.junit.Assert.*;
+public class YouTubeUrlTest {
+ @Test public void normalizesSupportedVideoLinks(){String expected="https://www.youtube.com/watch?v=BaW_jenozKc";for(String url:new String[]{expected+"&list=PLabc&t=12","https://youtu.be/BaW_jenozKc?si=x","https://m.youtube.com/shorts/BaW_jenozKc","https://www.youtube.com/live/BaW_jenozKc","https://www.youtube-nocookie.com/embed/BaW_jenozKc"})assertEquals(expected,YouTubeUrl.canonical(url));}
+ @Test public void rejectsNonVideoAndUntrustedLinks(){for(String url:new String[]{"https://www.youtube.com/playlist?list=x","https://youtube.com/@channel","https://youtube.com/watch?v=--exec","https://youtu.be/id/extra","https://youtube.com.evil.example/watch?v=BaW_jenozKc","http://youtube.com/watch?v=BaW_jenozKc"})try{YouTubeUrl.canonical(url);fail(url);}catch(IllegalArgumentException expected){}}
+ @Test public void proxyRejectsLocalhostAndClosedGate()throws Exception {for(boolean gate:new boolean[]{true,false})try(ExtractorProxy proxy=new ExtractorProxy(()->gate);java.net.Socket socket=new java.net.Socket("127.0.0.1",Integer.parseInt(proxy.url().substring(proxy.url().lastIndexOf(':')+1)))){socket.setSoTimeout(3000);socket.getOutputStream().write(("CONNECT "+(gate?"127.0.0.1":"www.youtube.com")+":443 HTTP/1.1\r\n\r\n").getBytes(java.nio.charset.StandardCharsets.US_ASCII));assertEquals(-1,socket.getInputStream().read());}}
+ @Test public void proxyRestrictsExtractorHosts(){for(String h:new String[]{"www.youtube.com","youtubei.googleapis.com","rr1---sn-a.googlevideo.com","i.ytimg.com"})assertTrue(h,ExtractorProxy.permittedHost(h));for(String h:new String[]{"localhost","127.0.0.1","youtube.com.evil.example","evilgooglevideo.com","github.com","google.com"})assertFalse(h,ExtractorProxy.permittedHost(h));}
+}

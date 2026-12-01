@@ -1,6 +1,6 @@
 # Contributing to Iskrio
 
-Keep pull requests small and explain the user-visible problem, resulting behavior and verification. Preserve local editing/export, explicit network gating, user-owned templates and the portrait workflow. AI/cloud processing is outside the current project scope.
+Keep pull requests small and explain the user-visible problem, resulting behavior and verification. Preserve local editing/export, explicit network gating, user-owned templates and the portrait workflow. Generative AI and cloud processing are outside the current project scope; bundled offline OCR is supported.
 
 ## Development checks
 

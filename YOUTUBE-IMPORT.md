@@ -1,0 +1,13 @@
+# YouTube import implementation
+
+- Android wrapper: io.github.junkfood02.youtubedl-android:library:0.18.1, GPL-3.0. Source: https://github.com/yausername/youtubedl-android/tree/0.18.1 . Build instructions: BUILD_PYTHON.md in that tag. Maven source artifact and original AAR are available from Maven Central. Runtime and QuickJS are bundled; init only unpacks local assets.
+- App override: official yt-dlp archive with EJS, version and SHA-256 pinned in ytdlp-assets.json. Upstream source/release is linked there. No in-app self-update is enabled.
+- Only exact YouTube video IDs are accepted and normalized to a canonical watch link. No channels, playlists, arbitrary flags, cookies, credentials or other extractor URLs are passed to yt-dlp.
+- Metadata requests use a CONNECT-only localhost proxy restricted to public DNS addresses for youtube.com/youtu.be, googlevideo.com, ytimg.com and youtubei.googleapis.com over port 443. TLS verification stays enabled. No remote EJS component downloads or plugins are enabled.
+- The gate, Cancel, activity stop and a 120-second deadline close the proxy and stop the extractor. Actual media is downloaded by guarded OkHttp, restricted to googlevideo.com. Limits: 10 minutes, 1 GiB total, up to 1080p AVC MP4 with AAC. Audio-only selects a dedicated audio stream and downloads no video track. Two source tracks are muxed locally with FFmpeg using file/pipe protocols after the network gate closes.
+- The app retains the existing Internet Android permission. Its gate controls these import clients and processes; it is not Android permission revocation or a system firewall.
+- The wrapper's embedded Python runtime contains Python 3.12, OpenSSL, QuickJS, libffi, Expat, SQLite (public domain), zlib, bzip2, XZ, ncurses, readline, GDBM and Android/Termux support libraries. Notices are bundled in licenses/ytdlp and the original source/build recipes are available from the wrapper tag and https://github.com/termux/termux-packages . These dependencies retain their original licenses. GPL dependencies require corresponding source availability when distributing binaries, just as the FFmpeg engine does; preserve the pinned source references and provide source archives when making a release. This development change does not create a release source bundle.
+
+## Verified scope
+
+Public YouTube video jNQXAC9IVRw imported on the x86_64 Android emulator with audio. Audio-only output was checked with MediaExtractor: one audio stream, zero video streams. Other videos can be unavailable or require authentication. Do not treat this as guaranteed support for every YouTube URL or as a bypass of access restrictions.

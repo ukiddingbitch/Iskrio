@@ -4,4 +4,4 @@ For a suspected vulnerability, use this repository's GitHub Security tab to repo
 
 Include the affected version, Android/WebView version, reproduction steps, impact and a minimal safe test case. Do not include private files, credentials or live signed URLs in a public issue.
 
-Version 2.7.0 is the current development baseline. There is no promised support window or response SLA. App privacy behavior and permission boundaries are documented in docs/PRIVACY.md.
+Version 2.8.1 is the current development baseline. There is no promised support window or response SLA. App privacy behavior and permission boundaries are documented in docs/PRIVACY.md.

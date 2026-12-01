@@ -1,0 +1,24 @@
+{
+  "version": "2.8.1",
+  "versionCode": 22,
+  "reason": "Phone log showed system IMAGE_CAPTURE could not resolve (-91); capture now uses a private CameraX activity. Physical-device retest is pending.",
+  "passed": [
+    "debug APK, Android test APK, release Java compilation, JVM tests and lint",
+    "66 JVM tests",
+    "9 JavaScript test suites",
+    "offline English/Slovak OCR and bounded JPEG source preview",
+    "actual in-app camera preview, capture and automatic OCR",
+    "actual Android image picker -> visible source image and text",
+    "Camera permission denial, retry and grant",
+    "photo viewer zoom, editing/copy, photo removal, narrow layouts",
+    "activity recreation during OCR, pending picker and pending camera return",
+    "camera cancellation preserves previous photo and text",
+    "38 packaged native ELF files aligned to at least 16 KiB"
+  ],
+  "scope": [
+    "x86_64 Android emulator and host browser checks",
+    "No installation or UI changes were made to the connected phone",
+    "Signed release APK requires the existing private signing key",
+    "OCR accuracy depends on image quality and supported text"
+  ]
+}

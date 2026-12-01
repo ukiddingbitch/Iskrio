@@ -1,0 +1,54 @@
+{
+  "version": "2.8.0",
+  "versionCode": 21,
+  "jvm": {
+    "tests": 66,
+    "failures": 0,
+    "errors": 0
+  },
+  "javascriptSuites": 8,
+  "build": [
+    "assembleDebug",
+    "assembleDebugAndroidTest",
+    "compileReleaseJavaWithJavac",
+    "testDebugUnitTest",
+    "lintDebug"
+  ],
+  "hostUi": [
+    "image/meme/GIF creation and export",
+    "custom templates and backup restore",
+    "audio/sticker timeline trim and split",
+    "scroll position preservation",
+    "pinned preview and interactive crop",
+    "multi-touch zoom, group locks and keyframes"
+  ],
+  "android": [
+    "offline OCR English and Slovak diacritics",
+    "blank and invalid images; cancellation",
+    "actual Android image picker -> auto OCR",
+    "camera capture -> auto OCR -> Text page",
+    "editable/copyable/clearable text, safe markup",
+    "9 video speed choices, numeric persistence, Undo/Redo",
+    "15-second video at 2x -> 7.5-second H.264/AAC MP4, 225 frames, full decoding without errors",
+    "split/duplicate after reopening a project",
+    "live Tenor GIF import",
+    "live Giphy GIF import",
+    "live direct HTTPS MP4 import",
+    "live YouTube public video with audio",
+    "YouTube audio-only: one audio stream, zero video streams",
+    "YouTube cancellation: 2122 ms elapsed after cancellation scheduled at 2000 ms; zero OkHttp connections"
+  ],
+  "nativeAlignment": {
+    "pageBytes": 16384,
+    "apkElfFiles": 34,
+    "embeddedPythonElfFiles": 282,
+    "failures": 0
+  },
+  "limits": [
+    "Android x86_64 emulator checked; no physical ARM64 device verification this change",
+    "Individual YouTube videos may be blocked, unavailable or require authentication",
+    "OCR is probabilistic and supports bundled English/Slovak",
+    "Release Java compiles; updated signed release APK not generated because the existing private signing key is not on disk",
+    "Lint has existing non-error warnings; no assertion of a complete security audit or exhaustive test coverage"
+  ]
+}

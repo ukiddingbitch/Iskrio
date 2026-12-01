@@ -1,0 +1,4 @@
+{
+  "ocr": "INSTRUMENTATION_RESULT: report={\"photoPreview\":true,\"text\":\"Hello from Iskrio\\nOffline text recognition 12345\\nDobr\u00fd de\u0148, kr\u00e1sny svet.\\n\\n\u017divot, \u0161\u0165astie, \u013eudia a \u010dokol\u00e1da.\",\"blank\":true,\"cancel\":true,\"badImage\":true,\"cameraPermission\":false}\nINSTRUMENTATION_CODE: -1",
+  "ocr-lifecycle": "INSTRUMENTATION_RESULT: report={\"processingRestartUnblocked\":true,\"pickerRestartAndCancel\":true,\"cameraRestartAndCancel\":true}\nINSTRUMENTATION_CODE: -1"
+}
