@@ -8,7 +8,7 @@ The original MIT grant and copyright notice are preserved in LICENSE and app/src
 
 The project links `dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.9`. The GPL-enabled engine means the combined distributed application is distributed under GPL version 3. The GPL text is in COPYING-GPL-3.0.txt; component-specific notices remain in app/src/main/assets/licenses/ffmpeg/ and the upstream dependency. An APK built from this repository is not covered solely by the repository's MIT notice.
 
-Native source locations, pinned versions, wrapper/build source and the supplied native archive are described in docs/FFMPEG-SOURCES.md. Keep that source access and the notices with binary redistribution. The native archive is separate from the Git tree to avoid vendoring a large upstream ZIP.
+Native source locations, pinned versions, wrapper/build source and the pinned upstream native archive are described in docs/FFMPEG-SOURCES.md. Keep that source access and the notices with binary redistribution. The native archive is separate from the Git tree to avoid vendoring a large upstream ZIP.
 
 ## Other components
 
@@ -22,6 +22,6 @@ Full notices are retained under app/src/main/assets/licenses/. The UI screenshot
 
 ## Added OCR, camera and YouTube components
 
-CameraX 1.7.0, Activity 1.13.0, Core 1.19.1 and ExifInterface 1.4.2 use Apache-2.0. Tesseract4Android 4.9.0, Tesseract and the English/Slovak tessdata_fast models retain their upstream licenses. Exact model commits, hashes and source URLs are in docs/ocr-assets.json; OCR notices are bundled under app/src/main/assets/licenses/.
+Activity 1.13.0, Core 1.19.1 and ExifInterface 1.4.2 use Apache-2.0. Tesseract4Android 4.9.0, Tesseract and the bundled dictionary-free tessdata_fast/tessdata_best models retain their upstream licenses. Exact model commits, hashes and source URLs are in docs/ocr-assets.json; OCR notices are bundled under app/src/main/assets/licenses/.
 
 The GPL-3.0 yt-dlp Android wrapper 0.18.1 bundles Python, QuickJS and native dependencies with their own licenses. The app supplies pinned official yt-dlp/EJS; docs/ytdlp-assets.json records its version, upstream source and SHA-256. Preserve corresponding source access/build instructions and notices for these components as well as FFmpeg when distributing binaries. See docs/YOUTUBE-IMPORT.md and app/src/main/assets/licenses/ytdlp/. The historical FFmpeg source attachment does not cover the added YouTube runtime. This source update does not create an APK or a complete native source-release bundle.

@@ -14,3 +14,7 @@ gradlew.bat text eol=crlf
 *.ttf binary
 *.jar binary
 *.moov binary
+
+*.jpg binary
+*.traineddata binary
+app/src/main/res/raw/ytdlp binary

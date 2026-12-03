@@ -1,0 +1,194 @@
+[
+  {
+    "id": "english-serif",
+    "profile": "Latin",
+    "expected": "Invoice AB7-ZQ9 / 035\nTotal: $123.45; tax 20%.",
+    "file": "english-serif.png",
+    "kind": "clean",
+    "font": "Georgia"
+  },
+  {
+    "id": "slovak",
+    "profile": "Latin",
+    "expected": "Dobrý deň, krásny svet.\nŽivot, šťastie, ľudia a čokoláda.",
+    "file": "slovak.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "czech",
+    "profile": "Latin",
+    "expected": "Příliš žluťoučký kůň úpěl ďábelské ódy.",
+    "file": "czech.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "german",
+    "profile": "Latin",
+    "expected": "Grüße aus Köln: Straße, Fußgänger, Öl.",
+    "file": "german.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "french",
+    "profile": "Latin",
+    "expected": "Été à Noël: garçon, cœur, déjà vu.",
+    "file": "french.png",
+    "kind": "clean",
+    "font": "Georgia"
+  },
+  {
+    "id": "spanish",
+    "profile": "Latin",
+    "expected": "¡Buenos días! ¿Dónde está el niño?",
+    "file": "spanish.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "polish",
+    "profile": "Latin",
+    "expected": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.",
+    "file": "polish.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "vietnamese",
+    "profile": "Vietnamese",
+    "expected": "Tiếng Việt: Cảm ơn bạn rất nhiều.",
+    "file": "vietnamese.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "decorative",
+    "profile": "Latin",
+    "expected": "Your Ideas, Your Rules!\nMeme Studio #2026",
+    "file": "decorative.png",
+    "kind": "clean",
+    "font": "Comic Sans MS"
+  },
+  {
+    "id": "monospace",
+    "profile": "Latin",
+    "expected": "ID: xQ7-035_AZ | v2.9\nEmail: test@example.com",
+    "file": "monospace.png",
+    "kind": "clean",
+    "font": "Consolas"
+  },
+  {
+    "id": "russian",
+    "profile": "Cyrillic",
+    "expected": "Привет, мир! Хорошего дня.\nЦена: 123,45 руб.",
+    "file": "russian.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "greek",
+    "profile": "Greek",
+    "expected": "Καλημέρα κόσμε! Τιμή: 123,45 €.",
+    "file": "greek.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "arabic",
+    "profile": "Arabic",
+    "expected": "مرحبا بالعالم",
+    "file": "arabic.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "hebrew",
+    "profile": "Hebrew",
+    "expected": "שלום עולם",
+    "file": "hebrew.png",
+    "kind": "clean",
+    "font": "Arial"
+  },
+  {
+    "id": "hindi",
+    "profile": "Devanagari",
+    "expected": "नमस्ते दुनिया",
+    "file": "hindi.png",
+    "kind": "clean",
+    "font": "Nirmala UI"
+  },
+  {
+    "id": "chinese",
+    "profile": "HanS",
+    "expected": "你好世界，欢迎使用。",
+    "file": "chinese.png",
+    "kind": "clean",
+    "font": "Microsoft YaHei"
+  },
+  {
+    "id": "japanese",
+    "profile": "Japanese",
+    "expected": "こんにちは世界。ありがとう。",
+    "file": "japanese.png",
+    "kind": "clean",
+    "font": "Yu Gothic"
+  },
+  {
+    "id": "korean",
+    "profile": "Hangul",
+    "expected": "안녕하세요 세계. 감사합니다.",
+    "file": "korean.png",
+    "kind": "clean",
+    "font": "Malgun Gothic"
+  },
+  {
+    "id": "small",
+    "profile": "Latin",
+    "expected": "Small text 12345\nRead the original, exactly.",
+    "file": "small.png",
+    "kind": "small",
+    "font": "Arial"
+  },
+  {
+    "id": "low-contrast",
+    "profile": "Latin",
+    "expected": "Low contrast text 12345\nKeep commas, periods and CASE.",
+    "file": "low-contrast.png",
+    "kind": "low",
+    "font": "Arial"
+  },
+  {
+    "id": "blur",
+    "profile": "Latin",
+    "expected": "Blurred photograph 12345\nOriginal text, original meaning.",
+    "file": "blur.png",
+    "kind": "blur",
+    "font": "Georgia"
+  },
+  {
+    "id": "rotated90",
+    "profile": "Latin",
+    "expected": "Rotate this page.\nInvoice 12345 / AB7-ZQ9",
+    "file": "rotated90.png",
+    "kind": "90",
+    "font": "Arial"
+  },
+  {
+    "id": "upside-down",
+    "profile": "Latin",
+    "expected": "Original orientation 12345\nPlease keep this text.",
+    "file": "upside-down.png",
+    "kind": "180",
+    "font": "Arial"
+  },
+  {
+    "id": "skew",
+    "profile": "Latin",
+    "expected": "Skewed document 12345\nKeep every punctuation mark.",
+    "file": "skew.png",
+    "kind": "skew",
+    "font": "Arial"
+  }
+]

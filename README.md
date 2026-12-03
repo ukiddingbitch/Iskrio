@@ -1,6 +1,6 @@
 <h1 align="center">Iskrio</h1>
 <p align="center"><strong>Make memes. Cut videos. Create GIFs. Keep your work local.</strong></p>
-<p align="center">Android 8.0+ · Portrait editor · Java + JavaScript · Version 2.8.1</p>
+<p align="center">Android 8.0+ · Portrait editor · Java + JavaScript · Version 2.9.3</p>
 
 Iskrio is an open-source Android creative studio with meme, image, GIF, video and audio editing in one app. Editing, playback, rendering and export run on the device. There are no ads, accounts, subscriptions, app watermarks or generative AI tools.
 
@@ -11,22 +11,20 @@ Optional **Import link** downloads supported public media only after you turn on
 <table>
 <tr><th>My creations</th><th>Meme editor</th><th>GIF editor</th><th>Track editor</th></tr>
 <tr>
-<td><img src="docs/screenshots/my-creations.png" width="210" alt="Iskrio project library with three original demo creations"></td>
+<td><img src="docs/screenshots/my-creations.png" width="210" alt="Iskrio project library with four original demo creations"></td>
 <td><img src="docs/screenshots/meme-editor.png" width="210" alt="Meme editor with text styling over an original geometric landscape"></td>
 <td><img src="docs/screenshots/gif-editor.png" width="210" alt="GIF editor with frame timeline and animation controls"></td>
 <td><img src="docs/screenshots/track-editor.png" width="210" alt="Track editor with layered media, timed text and an audio waveform"></td>
 </tr>
 </table>
 
-These UI captures are rendered from the unmodified app web assets with original demo artwork. Android font rendering and available screen space may differ. No imported social-media posts or personal projects are shown.
+These screenshots render the current 2.9.3 web editor assets in Chromium with original synthetic demo projects. They are UI captures, not physical-device photographs; Android rendering can differ. The Text preview uses a synthetic source image and a supplied demo result. Actual offline OCR was checked separately in the native regression corpus. No personal media or downloaded social-media posts are included.
 
-<p align="center"><img src="docs/screenshots/text-recognition.png" width="290" alt="Offline text recognition with the selected photo above editable text"></p>
-
-The Text screenshot comes from the Android emulator running 2.8.1 with an original synthetic text image. The four editor screenshots above document the earlier 2.7 UI.
+<p align="center"><img src="docs/screenshots/text-recognition.png" width="290" alt="Current Text page with a synthetic source image and continuous editable text"></p>
 
 ## What you can make
 
-- **Photo to text:** take a photo with the in-app camera or import an image; see the source photo above editable English/Slovak OCR results, copy text and open the photo viewer with zoom. Recognition runs offline with bundled models.
+- **Photo to text:** open the phone's camera or import an image; see the source photo above editable OCR results with automatic script detection, copy text and open the photo viewer with zoom. Recognition runs offline with bundled models.
 - **Media imports:** supported public YouTube video/Shorts links, Tenor, Giphy and direct HTTPS media; choose video with audio or audio only. YouTube imports use bundled yt-dlp within the explicit network gate.
 - **Memes and images:** text, stickers, shapes, drawing, filters, color-key removal, charts, collages, canvas sizes and editable layers.
 - **GIFs:** import original frames, timing, transparency and loops; change speed, reverse, reorder, remove frames and add overlays. Unchanged new GIF-editor imports can export the original GIF byte for byte.
@@ -73,7 +71,7 @@ The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. For a
 node tools/test-js.mjs
 ```
 
-Version 2.8.1 passed **66 JVM tests**, **9 JavaScript suites**, debug APK/release Java compilation and lint with zero errors. Focused Android-emulator checks covered offline OCR with photo previews, in-app camera capture, Camera permission denial/retry, real image selection, photo zoom and activity recovery. Version 2.8.0 also verified live Tenor/Giphy/direct MP4 and public YouTube imports, dedicated audio-only output and cancellation, plus numeric speed controls and a fully decoded 2x video export. These are recorded checks, not a guarantee for every device, source or edit combination.
+Version 2.9.3 passed **77 JVM tests**, **9 JavaScript suites**, debug assembly, release Java compilation and debug/release lint with zero errors (16 warnings). Native checks covered automatic OCR on 38 synthetic images, capture-result recovery/cancellation, byte-exact ranged transfer and cancellation of all concurrent requests, short export picture/audio checks, a complete 601-second export and an actual 490-second YouTube import with independently decoded video/audio. The affected physical-camera return still needs confirmation with the updated APK. These are focused recorded checks, not a guarantee for every device or edit combination.
 
 See [testing](docs/TESTING.md) for scope and optional native integration checks.
 
@@ -81,19 +79,19 @@ See [testing](docs/TESTING.md) for scope and optional native integration checks.
 
 | Area | Limit / behavior |
 | --- | --- |
-| Complete video timeline | 10 minutes |
-| Video/audio input | 10 minutes and 1 GiB per file |
+| Complete video timeline | 30 minutes |
+| Video/audio input | 30 minutes and 2 GiB per file |
 | Main timeline | 20 video/photo items, 20 audio items, up to 20 Tracks |
 | Dedicated overlays | 3 video overlays; up to 24 rasterized graphic layers in native export |
-| Photo-to-text input | 40 MiB; bundled English/Slovak OCR; editable results |
-| YouTube input | Public video/Shorts up to 10 minutes and 1 GiB total; no live/login-only/DRM input |
+| Photo-to-text input | 40 MiB; automatic bundled multi-script OCR; editable results |
+| YouTube input | Public video/Shorts up to 30 minutes and 2 GiB total; no live/login-only/DRM input |
 | Original GIF import | 40 MiB, 900 frames, 2048 px per side; decoded-pixel/storage budgets apply |
-| GIF from a video composition | 30 seconds, 30 FPS, 40 MiB |
-| Native video/audio output | 1 GiB |
+| Edited GIF output | 40 MiB; encoding/frame/storage budgets apply |
+| Native video/audio output | 2 GiB |
 | Portable media backup | 2 GiB total; 2581 entries including metadata |
 | Library | 60 projects and 100 personal templates; metadata size bounds apply |
 
-Advanced effects can require a locally composed preview. Large/reversed/high-resolution projects need more working storage and processing time. Physical-device verification of the new CameraX capture flow and runtime checks on the oldest supported Android version remain pending.
+Advanced effects can require a locally composed preview. Large/reversed/high-resolution projects need more working storage and processing time. The affected external-camera return and runtime behavior on the oldest supported Android version still need physical-device verification.
 
 Original-byte GIF export applies to unchanged GIF-editor imports. GIFs placed in video Tracks are converted to video assets, and edited GIF/video compositions involve encoding. GIF has binary transparency and a 256-color palette per frame.
 
@@ -101,7 +99,7 @@ Link import depends on a public downloadable source. Authentication, private pos
 
 ## Privacy and permissions
 
-`INTERNET`, `CAMERA` and `RECORD_AUDIO` are declared. Camera permission is requested when opening Take photo; the camera releases when its screen closes. Microphone permission is used for explicit local recording. Files use Android's document picker, with no broad storage permission. Photos and recognized text are processed locally and kept in the current session, outside project backups. The Internet switch is an application-level gate, not an Android firewall or temporary permission revocation.
+`INTERNET` and `RECORD_AUDIO` are declared. Take photo uses an external capture-capable camera app and a temporary private-file URI grant; the external app manages its own Camera permission. Iskrio does not declare `CAMERA`. Microphone permission is used for explicit local recording. Files use Android's document picker, with no broad storage permission. Photos and recognized text are processed locally and kept in the current session, outside project backups. The Internet switch is an application-level gate, not an Android firewall or temporary permission revocation.
 
 See [privacy and permissions](docs/PRIVACY.md).
 
@@ -117,6 +115,10 @@ gradle/                 Gradle wrapper and daemon JVM criteria
 docs/                   Build, privacy, licensing and test documentation
 tools/test-js.mjs       Dependency-free JavaScript test runner
 ```
+
+## Updating an existing repository
+
+Upload the extracted source contents at the repository root, not the ZIP or an extra nested project folder. When replacing the supplied 2.8.1 tree, also delete the three obsolete files listed in [the update checklist](docs/GITHUB-UPDATE.md); uploading new files alone does not delete them. No APK, signing key, local SDK path or build cache is included.
 
 ## Contributing
 
