@@ -1,5 +1,41 @@
 # Changelog
 
+## 2.9.3
+
+- Try advertised capture components before implicit camera launch; defer premature cancellation and keep the output URI usable until the external camera returns.
+- Render an eligible single-item MP4 export/preview once; copy existing encoded video through an empty final composition.
+- Stream large YouTube media parts through up to three guarded resumable ranges and cancel all active requests together.
+- Add measured Czech, German and Polish precision models with automatic selection; preserve the existing shared model for ambiguous/mixed text. No language picker or remote OCR is added.
+- Add export-plan, model-selection, native result, quality and transport regressions; preserve the existing editing, permissions and release-signing behavior.
+
+## 2.9.2
+
+- Preserve full camera result data and recover photos from returned content URIs when the camera does not write the requested output file.
+- Keep valid photos with a contradictory cancellation status available for explicit Use photo / Discard; preserve genuine cancellation and pending review across recreation.
+- Remove Iskrio's redundant CAMERA permission request; the external camera manages its own permission prompt.
+- Prefer capture-capable components and support typed camera intents before unadvertised launcher fallbacks.
+- Remove Text script selection. Detect scripts automatically using bundled compact models, followed by focused recognition for accuracy.
+- Present recognized text continuously by replacing line breaks with spaces while preserving word spacing and user edits.
+
+## 2.9.1
+
+- Fix the stale ten-minute per-video export guard; use the shared 30-minute output limit with actionable empty/over-limit messages.
+- Align indexed AAC parsing, video packet-recovery limits and video/audio/overlay/image position controls with the 30-minute timeline.
+- Add duration boundary tests and a full 601-second native MP4/audio extraction regression, independently decoded without errors.
+
+- Prefer the phone's registered default camera and discover capture/launcher components dynamically, without manufacturer package names.
+- Retry explicit camera components when implicit capture cannot start, including cameras that expose only a still-camera launcher. Preserve full-resolution output and URI grants.
+- Request Camera permission on Take photo, handle denial and restore pending permission state after activity recreation. Image import remains available without Camera permission.
+- Keep camera/autofocus hardware optional and add camera routing fault checks.
+
+## 2.9.0
+
+- Improve offline OCR with shared dictionary-free models, ten script choices, conditional orientation/deskew/contrast/sharpness/perspective retries and bounded uncertain-word re-analysis.
+- Use the external system camera with TakePicture/FileProvider; remove CameraX, its activity and CAMERA permission. Preserve full output, EXIF handling, photo preview and cancellation/recreation recovery.
+- Raise video/audio/link input, output and complete timeline limits to 30 minutes and 2 GiB; handle submillisecond metadata rounding and 60-FPS packet-count boundaries.
+- Preserve meaningful import failures; add transfer-activity watchdogs, streamed resumable YouTube ranges, transient retries, phase progress and targeted mux cancellation.
+- Add reproducible model manifests and measured OCR/native/transport verification. Release signing/debug policy is unchanged.
+
 ## 2.8.1
 
 - Use an in-app offline CameraX screen for Take photo, with runtime Camera permission and clear cancellation/denial handling.
@@ -14,7 +50,6 @@
 - Add public YouTube video and audio-only import using bundled yt-dlp and guarded HTTPS sessions.
 - Fix video/audio speed selections being stored as strings instead of numbers.
 - Guard native callbacks during WebView reload.
-
 
 
 ## 2.7.1

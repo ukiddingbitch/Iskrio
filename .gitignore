@@ -40,3 +40,8 @@ Thumbs.db
 *.key
 *.pem
 *.recovery.txt
+
+# Android Studio signed output and transient Python files
+/app/release/
+__pycache__/
+*.pyc
