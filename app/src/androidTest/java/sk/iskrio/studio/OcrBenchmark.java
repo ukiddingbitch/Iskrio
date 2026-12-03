@@ -1,0 +1,10 @@
+package sk.iskrio.studio;
+import android.content.Context;import android.net.Uri;import android.os.Debug;import org.json.*;import java.io.*;import java.nio.file.Files;import java.util.concurrent.atomic.*;
+final class OcrBenchmark {
+ static JSONObject run(Context app,Context tests)throws Exception {
+  JSONArray cases;try(InputStream in=tests.getAssets().open("ocr-corpus/cases.json")){cases=new JSONArray(new String(in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));}
+  JSONArray results=new JSONArray();long overall=System.nanoTime();AtomicBoolean running=new AtomicBoolean(true);AtomicLong peak=new AtomicLong(Debug.getPss());Thread sample=new Thread(()->{while(running.get()){peak.accumulateAndGet(Debug.getPss(),Math::max);try{Thread.sleep(100);}catch(InterruptedException e){return;}}});sample.start();
+  try{for(int i=0;i<cases.length();i++){JSONObject item=cases.getJSONObject(i);File photo=new File(app.getCacheDir(),"ocr-benchmark.png");try(InputStream in=tests.getAssets().open("ocr-corpus/"+item.getString("file"));OutputStream out=new FileOutputStream(photo)){in.transferTo(out);}long start=System.nanoTime(),cpu=Debug.threadCpuTimeNanos();String text=new OcrEngine().recognizeImage(app,Uri.fromFile(photo),image->{},"Auto").text;results.put(new JSONObject().put("id",item.getString("id")).put("profile",item.getString("profile")).put("expected",item.getString("expected")).put("actual",text).put("ms",(System.nanoTime()-start)/1000000).put("cpuMs",(Debug.threadCpuTimeNanos()-cpu)/1000000));photo.delete();}}finally{running.set(false);sample.interrupt();sample.join();}
+  JSONObject report=new JSONObject().put("cases",results).put("peakPssKb",peak.get()).put("elapsedMs",(System.nanoTime()-overall)/1000000);File f=new File(app.getCacheDir(),"ocr-benchmark.json");Files.writeString(f.toPath(),report.toString());return new JSONObject().put("cases",results.length()).put("peakPssKb",peak.get()).put("elapsedMs",(System.nanoTime()-overall)/1000000).put("report",f.getAbsolutePath());
+ }
+}
