@@ -16,7 +16,7 @@ final class VideoInfo {
    if(video<0||w<1||h<1)throw new IllegalArgumentException("This file has no playable video track.");
    if(w>4096||h>4096||(long)w*h>16777216)throw new IllegalArgumentException("This video's resolution is too large. Use a 4K or smaller source.");
    if(duration<=0){extractor.selectTrack(video);VideoTimeline timeline=new VideoTimeline();long deadline=System.nanoTime()+60000000000L;do{progress.accept(0);if(System.nanoTime()>deadline)throw new IllegalArgumentException("Could not inspect this video in time.");long time=extractor.getSampleTime();if(time<0)break;timeline.add(time);}while(extractor.advance());duration=timeline.durationUs(0,rate);}
-   long ms=(duration+999)/1000;MediaLimits.video(1,ms);if(rotation==90||rotation==270){int t=w;w=h;h=t;}return new VideoInfo(ms,w,h,audio,transfer);
+   long ms=duration/1000;MediaLimits.video(1,ms);if(rotation==90||rotation==270){int t=w;w=h;h=t;}return new VideoInfo(ms,w,h,audio,transfer);
   }finally{extractor.release();}
  }
  private static int integer(MediaFormat f,String key,int fallback){try{return f.getInteger(key);}catch(Exception e){return fallback;}}

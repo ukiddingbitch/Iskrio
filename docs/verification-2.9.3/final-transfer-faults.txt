@@ -1,0 +1,2 @@
+INSTRUMENTATION_RESULT: report={"http503AndInterruptedRangeResume":true,"requests":5,"verifiedBytes":9437237,"lowStorage":true,"sizeLimit":true,"slowTransferCancellation":true,"parallelCallsOverlapAndAllCancel":true,"temporaryCleanup":true}
+INSTRUMENTATION_CODE: -1

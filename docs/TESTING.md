@@ -1,53 +1,38 @@
 # Testing
 
-## Self-contained checks
+## Local checks
 
 ```sh
-bash ./gradlew assembleDebug testDebugUnitTest lintDebug
+bash ./gradlew testDebugUnitTest compileDebugJavaWithJavac lintDebug
 node tools/test-js.mjs
 ```
 
-Use gradlew.bat on Windows. Java tests use small synthetic metadata fixtures in app/src/test/resources/. The JavaScript suites use Node's standard library only. The 2.8.1 source passed 66 JVM tests and nine JavaScript suites; Android lint reported zero errors. Portrait-orientation/JavaScript warnings include intentional app behavior.
+Use gradlew.bat on Windows. The clean source copy was checked without local.properties by supplying the SDK through ANDROID_HOME. Current source passes 77 JVM tests and nine dependency-free JavaScript suites. Debug/release lint on the development project reports zero errors and 16 warnings; debug assembly and release Java compilation passed. Debug tests require no private release credentials.
 
-## Recorded runtime verification
+## Recorded native checks — 2.9.3
 
-The owned x86_64 Android API 37 emulator was used for subtitle save/library loading, native Freeze with following audio and Undo/Redo, ramp/reverse/constant audio detachment, a four-project/65-media backup restoration, and rotated preview/export comparison. The independent decoder accepted the generated AAC assets. Browser UI checks covered images, personal templates, GIFs, editing, exports and editable backups.
+- Capture discovery, full-photo URI/ClipData recovery, preview/text delivery, cancellation/review/recreation and premature-result deferral.
+- Automatic OCR on 24 multilingual synthetic images and 14 extra clear/soft JPEGs, without a worse character result in either comparison.
+- Exact interrupted-range reconstruction, HTTP retry, space/size guards, overlapping requests, cancellation of every concurrent Call and temporary cleanup.
+- Short export picture/timing/placement/audio comparisons, independent decoding and a complete 601-second export/audio extraction.
+- A real public 490-second YouTube audiovisual import, independently decoded with both streams and a closed importer pool.
 
-The earlier 2.6 audit also exercised a 45-case native export matrix and fully decoded 52 generated media files; 2.7 used focused regressions rather than repeating that entire matrix. Raw historical debug dumps, personal paths and downloaded source media are not committed in this public copy.
+Public synthetic results are in verification-2.9.3/. FIXES-2.9.3.md records methods and uncertainty. No controlled network-speed multiplier is claimed. Physical affected-camera confirmation and a complete API 26-to-current/ARM device matrix remain pending. Synthetic OCR/decode success does not establish arbitrary real-paper or visual accuracy.
 
-## Optional native audio integration runner
+## Optional instrumentation
 
-`app/src/androidTest/.../OfflineMediaTest.java` is an existing fixture-driven instrumentation runner, not a zero-setup general UI suite. Build its APK with `assembleDebugAndroidTest` and install the debug app and test APK on a disposable emulator.
-
-Its offline mode expects an indexed MP4 with AAC audio at app-private `cache/Iskrio25-range.mp4` (the historical fixture name). The video payload should be substantially larger than the audio because the runner asserts that selective audio reads use less than half of the source bytes. Generate your own redistributable fixture with FFmpeg, push it to `/data/local/tmp/`, then copy it into the debug app's cache with `adb shell run-as sk.iskrio.studio cp ...`.
-
-Run:
-
-```sh
-adb shell am instrument -w sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
-```
-
-The optional `-e audioUrl HTTPS_URL` argument exercises a public HTTPS indexed audio source instead; external services and range support can change. It deliberately contacts that host. Never use private/signed URLs in public logs.
-
-## Remaining scope
-
-Physical ARM hardware, API 26 runtime behavior, long 4K/60 exports, storage exhaustion, all codec variants, all external hosts and every edit combination are not exhaustively verified. A native decode success does not establish visual parity. Validate the changed interaction and export content as well as stream integrity.
-
-## Release packaging verification — 2.7.1
-
-Release and debug variants are built separately. Signing, manifest flags, WebView debugging behavior and a release launch are checked in addition to the existing JVM/JavaScript suites. Release packaging keeps minification disabled to preserve the tested editor/native behavior. See RELEASE.md.
-
-## OCR/camera verification — 2.8.1
-
-On the x86_64 emulator with networking disabled, checks covered English/Slovak recognition and bounded local JPEG previews. Actual UI checks covered Camera permission denial/retry/grant, the in-app preview/capture, automatic return with a visible photo and OCR text, image selection through DocumentsUI, photo zoom and camera cancel preserving the previous result. Activity recreation was exercised during processing, a pending picker and pending camera return. See verification-2.8.1/.
-
-The dependency-free ocr-ui suite checks photo display, text escaping, external-image URL rejection, editing/copy/clear, photo removal and bounded zoom. speed-input covers numeric video/audio speed selections and rollback. Version 2.8.0 recorded live Tenor/Giphy/direct MP4 and public YouTube imports, audio-only output, cancellation and a decoded 2x export. These services were not re-downloaded for the camera-only fix. See verification-2.8/results.json.
-
-The optional self-contained OCR instrumentation modes are:
+OfflineMediaTest is fixture-driven, not a zero-setup complete UI suite. Build/install the debug app and test APK on a disposable emulator. Select its serial explicitly; tests can recreate activities and modify the test app's private data.
 
 ```sh
-adb shell am instrument -w -e feature ocr sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
-adb shell am instrument -w -e feature ocr-lifecycle sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
+bash ./gradlew assembleDebug assembleDebugAndroidTest
+adb -s EMULATOR_SERIAL install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s EMULATOR_SERIAL install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb -s EMULATOR_SERIAL shell am instrument -w -e feature camera-routing sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
+adb -s EMULATOR_SERIAL shell am instrument -w -e feature camera-result sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
+adb -s EMULATOR_SERIAL shell am instrument -w -e feature transfer-faults sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
+adb -s EMULATOR_SERIAL shell am instrument -w -e feature ocr-benchmark sk.iskrio.studio.test/sk.iskrio.studio.OfflineMediaTest
 ```
 
-Install the debug app/test APK on a disposable emulator first. These modes generate their own synthetic image and do not need the audio-range fixture. The lifecycle test launches/recreates activities and resets the test app's activity task. Camera hardware/permission behavior still needs UI/device checks. Always select the intended disposable emulator serial when several devices are connected.
+These modes use synthetic data/bundled fixtures. Precision-trial mode skips models not selected for distribution. Export timing/duration and default audio-range modes need their input files in private cache; use redistributable fixtures. The default audio-range filename is Iskrio25-range.mp4, with indexed AAC and a substantially larger video payload, because selective audio reads are checked against source size.
+
+Optional link/audioUrl/YouTube modes deliberately contact public sources. Never publish signed/private URLs, credentials or personal media. Current README screenshots are Chromium UI previews with synthetic demo state, separate from native OCR/device checks.

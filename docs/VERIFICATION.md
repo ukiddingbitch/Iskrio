@@ -1,0 +1,14 @@
+# Current verification — 2.9.3
+
+77 JVM tests and all nine JavaScript suites passed. Debug and release lint each report zero errors/fatal issues and 16 warnings (orientation, JavaScript configuration, scheduler, backup compatibility and free-space suggestions). Debug assembly and release Java compilation passed. The main-project APK matches the tested staging APK's DEX, manifest and compiled resources. Bundled model byte sizes and SHA-256 hashes were checked against all 14 manifest entries.
+
+Native checks passed advertised capture routing, full-photo URI/ClipData recovery, preview/recognized text, cancellation/review/recreation and premature-cancellation deferral. No Iskrio CAMERA permission was added. The affected physical-camera return still needs confirmation with the updated APK; the physical diagnosis was read-only.
+
+Automatic OCR passed both the 24-case multilingual corpus and 14 extra clear/soft JPEGs without a worse character result in either set. The former improved 8 → 6 character edits; the latter 25 → 18. These are synthetic fixtures, not a guarantee of real-paper/handwriting accuracy. Timing was uncontrolled and OCR is not claimed to be faster.
+
+Transport tests passed byte-exact interrupted-range reconstruction, HTTP retry, space/size guards, overlapping parallel calls, cancellation of every concurrent Call and temporary cleanup. MP4 export checks retained picture/timing/placement/audio; full independent decode passed on all short comparison exports. The full 601-second MP4/audio extraction regression passed. The repeated live network benchmark was stopped due to slow public transfer; no numerical network-speed improvement is claimed.
+
+A live public YouTube import completed for the 490,104-ms hYEjM7PjD0Q fixture (11,974,625 bytes). The importer closed its connection pool; independent FFmpeg decoding explicitly mapped both video and audio and completed without errors. This verifies the actual media path, not a controlled before/after speed comparison.
+
+The development APK is debug-signed; no signed release was produced by these checks. Release source still disables application/JNI/WebView debugging and requires the original private signing key. See FIXES-2.9.3.md and verification-2.9.3 for measured results, remaining limits and public synthetic evidence. Historical sections below are not new full-suite reruns.
+

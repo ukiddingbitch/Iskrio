@@ -1,0 +1,47 @@
+[
+  {
+    "suite": "gif-codec.test.cjs",
+    "exit": 0,
+    "output": "PASS GIF exact adaptive colors, alpha, disposal, random LZW width/reset boundaries, variable delays and 30 FPS timing.\n"
+  },
+  {
+    "suite": "ocr-ui.test.cjs",
+    "exit": 0,
+    "output": "PASS OCR photo display, safe text, URL rejection, editing/copy/clear, photo removal and bounded zoom.\nPASS automatic script UI and continuous OCR text with preserved word spaces.\n"
+  },
+  {
+    "suite": "preview-crop.test.cjs",
+    "exit": 0,
+    "output": "PASS split/multi-source direct-preview eligibility and 1500 bounded crop gesture/ratio cases.\n"
+  },
+  {
+    "suite": "speed-input.test.cjs",
+    "exit": 0,
+    "output": "PASS numeric speed selects: 15 choices, string selects, invalid value rollback\n"
+  },
+  {
+    "suite": "studio-core.test.cjs",
+    "exit": 0,
+    "output": "PASS 24 timeline, split, overlap, speed/reverse, keyframe and validation assertions.\nPASS speed-ramp duration and source-frame continuity after split, including reverse.\nPASS project identifiers and beat markers reject HTML-bearing data.\n"
+  },
+  {
+    "suite": "studio-edit.test.cjs",
+    "exit": 0,
+    "output": "PASS snapping, ripple anchors, locked clips, group edits, repeat, export estimate, text style, region validation and easing.\n"
+  },
+  {
+    "suite": "studio-live.test.cjs",
+    "exit": 0,
+    "output": "PASS live preview planning, overlapping audio, visible layers, loop timing, fallback eligibility and sticker-only timeline validation.\n"
+  },
+  {
+    "suite": "studio-tracks.test.cjs",
+    "exit": 0,
+    "output": "PASS persistent empty tracks, multiple videos per track, split, duplicate insertion, collision-free placement, top-first ordering, hidden tracks, migration, linked timing and limits.\n"
+  },
+  {
+    "suite": "track-audio.test.cjs",
+    "exit": 0,
+    "output": "PASS audio Track ownership, source-continuous split, speed, trim, mixed placement, duplicate, locks, limits and sticker duration handles.\n"
+  }
+]

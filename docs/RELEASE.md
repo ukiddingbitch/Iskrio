@@ -1,10 +1,10 @@
 # Building signed releases
 
-Version 2.7.1 uses versionCode 20. The release build explicitly disables Java/Kotlin and JNI debugging. MainActivity already enables WebView debugging only for a debuggable application, so WebView remote debugging is disabled in the release APK too. Debug builds remain available for development. No media/editor feature, dependency or Android permission changes in this release.
+Version 2.9.3 uses versionCode 26. Release builds explicitly disable application/JNI debugging; WebView remote debugging is enabled only in debug builds. Debug builds remain available for development. This source package does not contain a signed APK or private signing material.
 
 ## Local Windows signing setup
 
-The owner's signing material is outside the public project at `%USERPROFILE%\.android\iskrio-release\`. It contains the private PKCS12 keystore, a DPAPI-protected local credentials file and a private recovery file. Never upload that directory or its contents. Keep a separate secure backup of the keystore and recovery password; DPAPI credentials alone are tied to the Windows user profile.
+An optional local signing setup can store its private material outside the public project at `%USERPROFILE%\.android\iskrio-release\`. It contains the private PKCS12 keystore, a DPAPI-protected local credentials file and a private recovery file. Never upload that directory or its contents. Keep a separate secure backup of the keystore and recovery password; DPAPI credentials alone are tied to the Windows user profile.
 
 With JDK 25 and the Android SDK configured, run:
 

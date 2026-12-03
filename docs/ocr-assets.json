@@ -1,25 +1,531 @@
 {
-  "tessdata_fast_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
-  "files": {
-    "app/src/main/assets/ocr/eng.traineddata": {
-      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
-      "bytes": 4113088,
-      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  "format": "Tesseract traineddata component container",
+  "models": [
+    {
+      "asset": "app/src/main/assets/ocr/Arabic.traineddata",
+      "bytes": 349128,
+      "sha256": "6dcef2a5d29d99baffb29dd4b1ffd6e69b5d53fca03bc8603174dc46cb8c650c",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Arabic.traineddata",
+      "sourceBytes": 9311038,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 327496,
+          "sha256": "4a6f6d57621a897d3c7c1df07a10b0aae1e0caa9b31aca42856be012ab368ce1"
+        },
+        {
+          "index": 21,
+          "offset": 9289602,
+          "bytes": 18586,
+          "sha256": "4c83f085e73f85d71b324df48fcd57bf9e1b215b12188d01419fcf0f97266de8"
+        },
+        {
+          "index": 22,
+          "offset": 9308188,
+          "bytes": 2767,
+          "sha256": "b0b102299c694217f7f5041f2f379de88882e5ed3225c68ab7df3227bc8147c0"
+        },
+        {
+          "index": 23,
+          "offset": 9310955,
+          "bytes": 83,
+          "sha256": "d950af705e62e0faf0a981b50185755efca6a94db34c04732f7789f8f7b85a43"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
     },
-    "app/src/main/assets/ocr/slk.traineddata": {
-      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/slk.traineddata",
-      "bytes": 4427661,
-      "sha256": "fbcc400a9c74c6a13d922fcb1211b655d1b165387b675ed75cd2dbd756b974a5"
+    {
+      "asset": "app/src/main/assets/ocr/Cyrillic.traineddata",
+      "bytes": 328340,
+      "sha256": "01194e9a67a73ff41866fa5de6f63f15ef639cd70f1b8957b219b5cfca6b2fb8",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Cyrillic.traineddata",
+      "sourceBytes": 29252466,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 313248,
+          "sha256": "b848a327cbad411fd00cf57424d23a6f1a4f383379fcc3a1c4b6c10f31791f04"
+        },
+        {
+          "index": 21,
+          "offset": 29237570,
+          "bytes": 12957,
+          "sha256": "6fc04e1fcd743b140cc2769a454cbfb26ed2de7b65c17ed2b38d37e0bf419e4d"
+        },
+        {
+          "index": 22,
+          "offset": 29250527,
+          "bytes": 1904,
+          "sha256": "e584be31268eb601b5942d736322cf0d1ff8569729217aeab2ed5c133fc12e08"
+        },
+        {
+          "index": 23,
+          "offset": 29252431,
+          "bytes": 35,
+          "sha256": "e81cd4453e56274b3049a111bfd95a901522f815428cf38fa0b069f39684c556"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
     },
-    "app/src/main/assets/licenses/TESSDATA-LICENSE.txt": {
-      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
-      "bytes": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    {
+      "asset": "app/src/main/assets/ocr/Devanagari.traineddata",
+      "bytes": 439376,
+      "sha256": "517f3917165704f7e4ec9b5731e84d754c40864888fb33a466c308af35d5457e",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Devanagari.traineddata",
+      "sourceBytes": 17943870,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 0,
+          "offset": 196,
+          "bytes": 552,
+          "sha256": "dc90dd8fd03ed53ec2380e76ee2de46a728800de0a1e71bdeadaf9b04f56e8e1"
+        },
+        {
+          "index": 17,
+          "offset": 748,
+          "bytes": 422942,
+          "sha256": "f21fa959b76e7a6f73021cf8bbff3f07c34674f51a769992f189352a3ff3a8ff"
+        },
+        {
+          "index": 21,
+          "offset": 17928184,
+          "bytes": 13692,
+          "sha256": "e849c29056870963f948db07622e5f702481882d8561f4a48b2e43d32f4a5b6e"
+        },
+        {
+          "index": 22,
+          "offset": 17941876,
+          "bytes": 1957,
+          "sha256": "ad3be9a39d8369e9aa1ae84ecf63d2c778fbe2ccf79ff9c48ba6c7eef0b295b4"
+        },
+        {
+          "index": 23,
+          "offset": 17943833,
+          "bytes": 37,
+          "sha256": "3c82a9267802e0f765fada0f845173b145a869c3b7517fa0d3eeb6c873d45cdb"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
     },
-    "app/src/main/assets/licenses/TESSERACT4ANDROID-LICENSE.txt": {
-      "url": "https://raw.githubusercontent.com/adaptech-cz/Tesseract4Android/4.9.0/LICENSE",
-      "bytes": 11357,
-      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    {
+      "asset": "app/src/main/assets/ocr/Greek.traineddata",
+      "bytes": 320718,
+      "sha256": "5d4eccb6fc05b80292529d307ee4d823366fbf5e08a256a048e944caa30f016c",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Greek.traineddata",
+      "sourceBytes": 3041556,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 302994,
+          "sha256": "222857f581a4a440df5695eec94a5e58d6a64b20b882b80cae13b445e8b08a53"
+        },
+        {
+          "index": 21,
+          "offset": 3024028,
+          "bytes": 15252,
+          "sha256": "188978f6aed6fb9ef201fa505b9881b732ae5e0c5f3731ccac60c30c0f54b464"
+        },
+        {
+          "index": 22,
+          "offset": 3039280,
+          "bytes": 2244,
+          "sha256": "7cb1603450ff2f138388d1bf4a7a92e656e2ba5a38ca8348faaeec18f093f84f"
+        },
+        {
+          "index": 23,
+          "offset": 3041524,
+          "bytes": 32,
+          "sha256": "c9d6df8d5c8e30933a027af738a074ecd3226d1395815a5acd46aec59ac8fdbf"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/Hangul.traineddata",
+      "bytes": 536779,
+      "sha256": "0f25c981d7117dcdeb7c607a10fdcaae2af9bef1728f439e9eb9e0a6d2c78872",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Hangul.traineddata",
+      "sourceBytes": 4845849,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 436648,
+          "sha256": "a6c11162dc6a8418c678152befdf77e8f0f77c195a098a8b43f0fb2ed30c86cb"
+        },
+        {
+          "index": 21,
+          "offset": 4745914,
+          "bytes": 80265,
+          "sha256": "8ea2dd481f5471256d2e3453b38f6e6e04f47b96aa4eccb7910da2a5d8f5c67a"
+        },
+        {
+          "index": 22,
+          "offset": 4826179,
+          "bytes": 19637,
+          "sha256": "0e845159e8dc8153053c187fa7decc729244081514c5f857afbaec390c1aa67b"
+        },
+        {
+          "index": 23,
+          "offset": 4845816,
+          "bytes": 33,
+          "sha256": "125374921bb3d54305303fe990632bea05e3200a2ca17bd9a96eb1d365d9e24d"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/HanS.traineddata",
+      "bytes": 1886985,
+      "sha256": "8ebd3599e630805d525fb4943c397e3bfc562c84aa006f3ffe03dbee51286d3e",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/HanS.traineddata",
+      "sourceBytes": 5972903,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 1554276,
+          "sha256": "d051820bf25fd768e602d2cefb65973f576c0fbd2bb66392782fbf23cdfa2c9e"
+        },
+        {
+          "index": 21,
+          "offset": 5640390,
+          "bytes": 259803,
+          "sha256": "42b1e20f9f739b84e18e9c75f05ec2d3971cc916a152fbd1103c539ecb967c3f"
+        },
+        {
+          "index": 22,
+          "offset": 5900193,
+          "bytes": 72629,
+          "sha256": "466396231d046de7ff294a99bb1d6cea98c5af8c7d96e7be03c860d0107fad89"
+        },
+        {
+          "index": 23,
+          "offset": 5972822,
+          "bytes": 81,
+          "sha256": "aeae5171d992bd3ccf5798c27812e3218a0d3245fa1a781eb46a939b70a1d29a"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/Hebrew.traineddata",
+      "bytes": 302467,
+      "sha256": "755e30c31eccc67b94c157c523bfa094d8ab0e3983ac3df157dfbadc70e078fb",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Hebrew.traineddata",
+      "sourceBytes": 4866337,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 291760,
+          "sha256": "fe4413dfd9337b7d73ea4c7c27d2f08d5e32401c9bf070fbf35d49f691696b64"
+        },
+        {
+          "index": 21,
+          "offset": 4855826,
+          "bytes": 9029,
+          "sha256": "d9996b0ba3ef931f77cb46b9cb6b660ffdc190764b73a1574ab7a2a4fbd4fa93"
+        },
+        {
+          "index": 22,
+          "offset": 4864855,
+          "bytes": 1399,
+          "sha256": "dffa7e8158847ae2d8de3a35bd6cf83c181770b94eef166d22c82ef465ff0098"
+        },
+        {
+          "index": 23,
+          "offset": 4866254,
+          "bytes": 83,
+          "sha256": "5f66bfb4fc1e3e077a6a10681b10ccdbc1383fa7bdcf19ba103414f43a61d018"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/Japanese.traineddata",
+      "bytes": 1307495,
+      "sha256": "876ee2d11633b52e2e45fb05b42f2f7aeaf37446e9b008ffa6fa0904347f0815",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Japanese.traineddata",
+      "sourceBytes": 5877645,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 1086235,
+          "sha256": "b790e7b5ea496f81c2d2188b214cd15918aae8e207bb10ed45997cfa229c7686"
+        },
+        {
+          "index": 21,
+          "offset": 5656581,
+          "bytes": 174293,
+          "sha256": "fe18ae756a3f36a6d49d5e2e4db9885ad027a2731eba5bea3899afeeef08ffed"
+        },
+        {
+          "index": 22,
+          "offset": 5830874,
+          "bytes": 46736,
+          "sha256": "dae4854b62b4e94cf6231919c537e1bb8a12b319492676ab57bbca776e1b0771"
+        },
+        {
+          "index": 23,
+          "offset": 5877610,
+          "bytes": 35,
+          "sha256": "ac2a2ca64ae7d165e72c532a0275883b673091e167eb0eba110aa3192ab8285b"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/Latin.traineddata",
+      "bytes": 12493999,
+      "sha256": "28acb38d9613595a7ae88a427bc7481c2ee488b960ea6baa31945f5ce0248b61",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/script/Latin.traineddata",
+      "sourceBytes": 101402885,
+      "sourceCommit": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 12472963,
+          "sha256": "fd7936fdae1f6b967204ed601f2432953b8292c61366514cb6aac855158771e8"
+        },
+        {
+          "index": 21,
+          "offset": 101382045,
+          "bytes": 18023,
+          "sha256": "0ce04ab5919d3ae2a48769b4f8a17b25062a619495ccf00f3aa0f10384077994"
+        },
+        {
+          "index": 22,
+          "offset": 101400068,
+          "bytes": 2735,
+          "sha256": "8df8209a47749395744d6e67fdaf6bdd8e05a5ae49eb7fae4724a46235b182f3"
+        },
+        {
+          "index": 23,
+          "offset": 101402803,
+          "bytes": 82,
+          "sha256": "289943abecbbcc4f308c64f242c4e277905b28340a879e5f59e42acd5e1b3c6c"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "float tessdata_best"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/LatinFast.traineddata",
+      "bytes": 475925,
+      "sha256": "1ee03c1e8fca2b2f1cbc58bc9bdad53e26256c49c22b6a42be4256f608860468",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Latin.traineddata",
+      "sourceBytes": 89384811,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 454939,
+          "sha256": "3071b25dd7515c0a9a492515f64becb376b18619a84b3c6951de6136a97ead8a"
+        },
+        {
+          "index": 21,
+          "offset": 89364021,
+          "bytes": 18023,
+          "sha256": "0ce04ab5919d3ae2a48769b4f8a17b25062a619495ccf00f3aa0f10384077994"
+        },
+        {
+          "index": 22,
+          "offset": 89382044,
+          "bytes": 2735,
+          "sha256": "8df8209a47749395744d6e67fdaf6bdd8e05a5ae49eb7fae4724a46235b182f3"
+        },
+        {
+          "index": 23,
+          "offset": 89384779,
+          "bytes": 32,
+          "sha256": "914fde3b2997bfec2145442395105e6c48c7eee20e3c491ba4358dc06e093f94"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/Vietnamese.traineddata",
+      "bytes": 1588956,
+      "sha256": "50174f9d9f578c1b4f5c04f46a91e43e856a2b0cca348018019b13322d0d5631",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/script/Vietnamese.traineddata",
+      "sourceBytes": 1667794,
+      "sourceCommit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 1569906,
+          "sha256": "0798bcecb09f3fd6c6acc37ae8ab70dd74bf178dc71601d85ec22f1f3845a54d"
+        },
+        {
+          "index": 21,
+          "offset": 1648940,
+          "bytes": 16333,
+          "sha256": "21b1b478586dde4b13423ea97c50d00b7f4ec6136bf252521fbddc2b23a93bdf"
+        },
+        {
+          "index": 22,
+          "offset": 1665273,
+          "bytes": 2434,
+          "sha256": "4a8b273cc80cfa81b1ffcd61794185ffa05fe5bfa1e06f79f8101007e90dbd76"
+        },
+        {
+          "index": 23,
+          "offset": 1667707,
+          "bytes": 87,
+          "sha256": "02f68a5258807f8d987b053814ba902bde64dfc043374e0465008d14654d6a44"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "INT8 tessdata_fast"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/CzechBest.traineddata",
+      "bytes": 7550402,
+      "sha256": "1a7a2bceb8c81f2b2e451eebae7df2af412d233226e34107f892aee114c12ceb",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/ces.traineddata",
+      "sourceBytes": 10918912,
+      "sourceCommit": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 7541987,
+          "sha256": "5206cc1015ed8c8b0667aa66a935d735bcf6bb0dce852e7e62fc30af32ce8bab"
+        },
+        {
+          "index": 21,
+          "offset": 10910693,
+          "bytes": 7028,
+          "sha256": "598107a1e21d95e057d636e012683529cd3201949e00175ab1930f834e7f2c5c"
+        },
+        {
+          "index": 22,
+          "offset": 10917721,
+          "bytes": 1111,
+          "sha256": "17ed93080d731fe4f7d0c61f2132a051af738d66fe1eaf8958ebc62dde725213"
+        },
+        {
+          "index": 23,
+          "offset": 10918832,
+          "bytes": 80,
+          "sha256": "8c1b29c5c24467bddcac69c4f5a5d2f6fb9eecce6a719632453fdeba31455298"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "floating-point tessdata_best"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/GermanBest.traineddata",
+      "bytes": 7528311,
+      "sha256": "4ebd189f03d095ea79097b210b6f4a9ac978790ee1ab9c9a962b30abc6b595a7",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/deu.traineddata",
+      "sourceBytes": 8628461,
+      "sourceCommit": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 7520427,
+          "sha256": "d82f0b2ce039155954bd4342b9a4fc4ac7e1e48e96738b4d30a33c5c65f845d5"
+        },
+        {
+          "index": 21,
+          "offset": 8620773,
+          "bytes": 6610,
+          "sha256": "d08bc693f547143c540276af05e0e18a8d4b0b44b1e9f536315ef68bb12611d2"
+        },
+        {
+          "index": 22,
+          "offset": 8627383,
+          "bytes": 1048,
+          "sha256": "ba43a44c57cae292829e6c1d409bfad3eeea7d86490f646d34dd6a6875292624"
+        },
+        {
+          "index": 23,
+          "offset": 8628431,
+          "bytes": 30,
+          "sha256": "6eee2025af90bce5ef4ef9f2b8e26f72b75a48ff5c19dd25ffd893d451803897"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "floating-point tessdata_best"
+    },
+    {
+      "asset": "app/src/main/assets/ocr/PolishBest.traineddata",
+      "bytes": 7522053,
+      "sha256": "222e8c142873655fac1bc38119141bd3b78fbd9e998400546a9d5c98e2a7a854",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/pol.traineddata",
+      "sourceBytes": 11978867,
+      "sourceCommit": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "entries": 24,
+      "components": [
+        {
+          "index": 17,
+          "offset": 196,
+          "bytes": 7514267,
+          "sha256": "97c69c189968a6106f2f746e169e42ddd53e0ac42e20d9b6d2bbfb2c151abbae"
+        },
+        {
+          "index": 21,
+          "offset": 11971277,
+          "bytes": 6480,
+          "sha256": "effd99643e3dc8141051ff0cbdf3659e979a2666b677361cc28ebd3e0203e903"
+        },
+        {
+          "index": 22,
+          "offset": 11977757,
+          "bytes": 1030,
+          "sha256": "c4e1f51386979d575e841757b8cca269b1488f65338f9c4296c5b90d2f549d2d"
+        },
+        {
+          "index": 23,
+          "offset": 11978787,
+          "bytes": 80,
+          "sha256": "833d5e1ff6ebaf6c8ba78214bfebabfe57bdc04ddff2badc02cb91b87bcd6dcb"
+        }
+      ],
+      "changes": "Removed all DAWG dictionaries. Recognition network, alphabet and recoder remain unchanged.",
+      "precision": "floating-point tessdata_best"
     }
-  }
+  ],
+  "license": "Apache-2.0; original TESSDATA-LICENSE.txt retained",
+  "bundledBytes": 42630934
 }

@@ -1,0 +1,32 @@
+{
+  "single": {
+    "decode": "all four outputs passed",
+    "comparison": "[Parsed_ssim_0 @ 0000019b20df4d80] SSIM Y:0.993806 (22.080436) U:0.988839 (19.522998) V:0.991808 (20.866000) All:0.992645 (21.334343)",
+    "baselineAudio": {
+      "samples": 576000,
+      "peak": 0.14956386387348175,
+      "rms": 0.08830840788895486
+    },
+    "optimizedAudio": {
+      "samples": 576000,
+      "peak": 0.1505414992570877,
+      "rms": 0.08830860474036552
+    },
+    "differenceRms": 4.271397815988358e-05
+  },
+  "layers": {
+    "decode": "all four outputs passed",
+    "comparison": "[Parsed_ssim_0 @ 000001860320a180] SSIM Y:0.998876 (29.490709) U:0.998695 (28.843272) V:0.998976 (29.896197) All:0.998862 (29.439174)",
+    "baselineAudio": {
+      "samples": 576000,
+      "peak": 0.19223278760910034,
+      "rms": 0.11951865406799905
+    },
+    "optimizedAudio": {
+      "samples": 576000,
+      "peak": 0.19223278760910034,
+      "rms": 0.11951865406799905
+    },
+    "differenceRms": 0.0
+  }
+}

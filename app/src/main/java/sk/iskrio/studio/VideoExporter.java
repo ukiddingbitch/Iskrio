@@ -29,7 +29,7 @@ final class VideoExporter {
   MediaItem item=new MediaItem.Builder().setUri(Uri.fromFile(source)).setClippingConfiguration(new MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs).setEndPositionMs(endMs).build()).build();
   EditedMediaItem edited=new EditedMediaItem.Builder(item).setRemoveAudio(mute).setEffects(new Effects(audio,effects)).build();
   transformer=new Transformer.Builder(context).setVideoMimeType(MimeTypes.VIDEO_H264).setAudioMimeType(MimeTypes.AUDIO_AAC).addListener(new Transformer.Listener(){
-   @Override public void onCompleted(Composition composition,ExportResult result){if(done)return;File file=output;finish(false);if(file.length()>MediaLimits.VIDEO_BYTES){file.delete();listener.failed("The exported video exceeds 1 GB. Choose a lower resolution.");}else listener.ready(file);}
+   @Override public void onCompleted(Composition composition,ExportResult result){if(done)return;File file=output;finish(false);if(file.length()>MediaLimits.VIDEO_BYTES){file.delete();listener.failed("The exported video exceeds 2 GiB. Choose a lower resolution.");}else listener.ready(file);}
    @Override public void onError(Composition composition,ExportResult result,ExportException exception){if(done)return;finish(true);listener.failed("Could not export this video on this device. Try 720 px or a different source codec.");}
   }).build();
   transformer.start(edited,output.getAbsolutePath());

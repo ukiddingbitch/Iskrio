@@ -1,0 +1,38 @@
+{
+  "metrics": {
+    "baseline": {
+      "charEdits": 8,
+      "chars": 849,
+      "wordEdits": 7,
+      "words": 135,
+      "CER": 0.009422850412249705,
+      "WER": 0.05185185185185185,
+      "elapsedMs": 83151,
+      "peakPssKb": 273130
+    },
+    "final": {
+      "charEdits": 6,
+      "chars": 849,
+      "wordEdits": 5,
+      "words": 135,
+      "CER": 0.007067137809187279,
+      "WER": 0.037037037037037035,
+      "elapsedMs": 200373,
+      "peakPssKb": 269473
+    }
+  },
+  "changes": [
+    {
+      "id": "german",
+      "before": "Grüße aus Köln: Straße, Fußgänger, ÖI.",
+      "after": "Grüße aus Köln: Straße, Fußgänger, Öl.",
+      "expected": "Grüße aus Köln: Straße, Fußgänger, Öl."
+    },
+    {
+      "id": "polish",
+      "before": "Zażółć gęślą jaźń. Łódź, Żżółw, śnieg.",
+      "after": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.",
+      "expected": "Zażółć gęślą jaźń. Łódź, żółw, śnieg."
+    }
+  ]
+}

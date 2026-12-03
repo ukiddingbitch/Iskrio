@@ -1,0 +1,58 @@
+{
+  "totals": {
+    "baseline": {
+      "charEdits": 25,
+      "chars": 958,
+      "wordEdits": 12,
+      "words": 154,
+      "CER": 0.026096033402922755,
+      "WER": 0.07792207792207792
+    },
+    "auto": {
+      "charEdits": 18,
+      "chars": 958,
+      "wordEdits": 5,
+      "words": 154,
+      "CER": 0.018789144050104383,
+      "WER": 0.032467532467532464
+    }
+  },
+  "changes": [
+    {
+      "id": "czech-clear",
+      "before": 2,
+      "after": 1,
+      "text": "Příliš žluťoučký kůň úpěl ďábelské ódy.\n\nPřečti původní slova, čísla a interpunkci."
+    },
+    {
+      "id": "czech-soft",
+      "before": 2,
+      "after": 1,
+      "text": "Příliš žluťoučký kůň úpěl ďábelské ódy.\n\nPřečti původní slova, čísla a interpunkci."
+    },
+    {
+      "id": "german-clear",
+      "before": 2,
+      "after": 1,
+      "text": "Grüße aus Köln: Straße, Fußgänger, Öl.\n\nÄpfel, Bücher, zwölf und fünfzig."
+    },
+    {
+      "id": "german-soft",
+      "before": 2,
+      "after": 1,
+      "text": "Grüße aus Köln: Straße, Fußgänger, Öl.\n\nÄpfel, Bücher, zwölf und fünfzig."
+    },
+    {
+      "id": "polish-clear",
+      "before": 3,
+      "after": 1,
+      "text": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\n\nPrzeczytaj dokładnie: 123,45 zł."
+    },
+    {
+      "id": "polish-soft",
+      "before": 2,
+      "after": 1,
+      "text": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\n\nPrzeczytaj dokładnie: 123,45 zł."
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import java.util.function.BooleanSupplier;
 /** yt-dlp performs metadata extraction only. Guarded OkHttp downloads the selected media. */
 final class YouTubeExtractor implements AutoCloseable {
  private final String processId="iskrio-"+UUID.randomUUID();
- private volatile boolean closed;
+ private volatile boolean closed,timedOut;
  private ExtractorProxy proxy;
  synchronized void initialize(Context context)throws Exception {
   YoutubeDL.getInstance().init(context);
@@ -24,21 +24,21 @@ final class YouTubeExtractor implements AutoCloseable {
  JSONObject extract(Context context,String source,boolean audioOnly,BooleanSupplier allowed)throws Exception {
   initialize(context);if(closed||!allowed.getAsBoolean())throw new CancellationException();
   proxy=new ExtractorProxy(()->!closed&&allowed.getAsBoolean());
-  ScheduledExecutorService monitor=Executors.newSingleThreadScheduledExecutor();long start=System.nanoTime();
-  monitor.scheduleAtFixedRate(()->{if(closed||!allowed.getAsBoolean()||System.nanoTime()-start>TimeUnit.SECONDS.toNanos(120)){closed=true;proxy.close();YoutubeDL.getInstance().destroyProcessById(processId);}},0,100,TimeUnit.MILLISECONDS);
+  ScheduledExecutorService monitor=Executors.newSingleThreadScheduledExecutor();
+  monitor.scheduleAtFixedRate(()->{if(closed||!allowed.getAsBoolean()||proxy.idleMillis()>120000){timedOut=proxy.idleMillis()>120000;closed=true;proxy.close();YoutubeDL.getInstance().destroyProcessById(processId);}},0,100,TimeUnit.MILLISECONDS);
   try{
    YoutubeDLRequest request=new YoutubeDLRequest(YouTubeUrl.canonical(source));
    for(String option:new String[]{"--ignore-config","--no-plugin-dirs","--no-playlist","--skip-download","--dump-single-json","--no-cache-dir","--no-check-formats","--no-warnings"})request.addOption(option);
-   request.addOption("--proxy",proxy.url());request.addOption("--socket-timeout",15);request.addOption("--retries",1);request.addOption("--extractor-retries",1);
-   request.addOption("-f",audioOnly?"bestaudio[ext=m4a]/bestaudio":"best[ext=mp4][vcodec^=avc1][acodec!=none]/bestvideo[ext=mp4][vcodec^=avc1][height<=1080]+bestaudio[ext=m4a]");
+   request.addOption("--proxy",proxy.url());request.addOption("--socket-timeout",30);request.addOption("--retries",3);request.addOption("--extractor-retries",3);
+   request.addOption("-f",audioOnly?"bestaudio[ext=m4a]/bestaudio":"best[ext=mp4][protocol=https][vcodec^=avc1][acodec!=none][height<=1080]/bestvideo[ext=mp4][protocol=https][vcodec^=avc1][height<=1080]+bestaudio[ext=m4a][protocol=https]/bestvideo[ext=mp4][protocol=https][vcodec^=avc1][height<=1080]");
    String output=YoutubeDL.getInstance().execute(request,processId,null).getOut();
-   if(closed||!allowed.getAsBoolean())throw new CancellationException();if(output.length()>8*1024*1024)throw new IOException("YouTube returned too much metadata.");
+   if(timedOut)throw new ImportFailure(ImportFailure.Reason.TIMEOUT,"YouTube stopped responding. Retry the import.");if(closed||!allowed.getAsBoolean())throw new CancellationException();if(output.length()>8*1024*1024)throw new ImportFailure(ImportFailure.Reason.SOURCE,"YouTube returned too much metadata.");
    JSONObject info=new JSONObject(output);double duration=info.optDouble("duration",0);
-   if(info.optBoolean("is_live")||info.optString("live_status").equals("is_upcoming"))throw new IOException("Live and upcoming streams cannot be imported.");
-   if(!Double.isFinite(duration)||duration<=0||duration>600.1)throw new IOException("Choose a YouTube video up to 10 minutes long.");
+   if(info.optBoolean("is_live")||info.optString("live_status").equals("is_upcoming"))throw new ImportFailure(ImportFailure.Reason.UNAVAILABLE,"Live and upcoming streams cannot be imported.");
+   if(!Double.isFinite(duration)||duration<=0||duration>1800.1)throw new ImportFailure(ImportFailure.Reason.LIMIT,"Video length is "+((int)duration/60)+":"+String.format(java.util.Locale.ROOT,"%02d",(int)duration%60)+". The limit is 30:00.");
    return info;
-  }catch(YoutubeDL.CanceledException e){throw new CancellationException();}
-  catch(YoutubeDLException e){if(closed||!allowed.getAsBoolean())throw new CancellationException();String message=String.valueOf(e.getMessage()).toLowerCase(Locale.ROOT);throw new IOException(message.contains("sign in")||message.contains("login")||message.contains("private")?"YouTube requires sign-in for this video. Try a public video without age restrictions.":"YouTube could not provide this video. It may be blocked or unavailable; try another public link.",e);}
+  }catch(YoutubeDL.CanceledException e){if(timedOut)throw new ImportFailure(ImportFailure.Reason.TIMEOUT,"YouTube stopped responding. Retry the import.");throw new CancellationException();}
+  catch(YoutubeDLException e){if(timedOut)throw new ImportFailure(ImportFailure.Reason.TIMEOUT,"YouTube stopped responding. Retry the import.");if(closed||!allowed.getAsBoolean())throw new CancellationException();throw ImportFailure.youtube(e.getMessage());}
   finally{monitor.shutdownNow();proxy.close();YoutubeDL.getInstance().destroyProcessById(processId);}
  }
  @Override public void close(){closed=true;if(proxy!=null)proxy.close();YoutubeDL.getInstance().destroyProcessById(processId);}

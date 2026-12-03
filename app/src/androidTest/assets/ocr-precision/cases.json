@@ -1,0 +1,100 @@
+[
+  {
+    "id": "english-clear",
+    "baseline": "Latin",
+    "candidate": "EnglishBest",
+    "expected": "Invoice AB7-ZQ9 / 035\nKeep the original words, symbols and CASE.",
+    "file": "english-clear.jpg"
+  },
+  {
+    "id": "english-soft",
+    "baseline": "Latin",
+    "candidate": "EnglishBest",
+    "expected": "Invoice AB7-ZQ9 / 035\nKeep the original words, symbols and CASE.",
+    "file": "english-soft.jpg"
+  },
+  {
+    "id": "slovak-clear",
+    "baseline": "Latin",
+    "candidate": "SlovakBest",
+    "expected": "Dobrý deň, krásny svet.\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+    "file": "slovak-clear.jpg"
+  },
+  {
+    "id": "slovak-soft",
+    "baseline": "Latin",
+    "candidate": "SlovakBest",
+    "expected": "Dobrý deň, krásny svet.\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+    "file": "slovak-soft.jpg"
+  },
+  {
+    "id": "czech-clear",
+    "baseline": "Latin",
+    "candidate": "CzechBest",
+    "expected": "Příliš žluťoučký kůň úpěl ďábelské ódy.\nPřečti původní slova, čísla a interpunkci.",
+    "file": "czech-clear.jpg"
+  },
+  {
+    "id": "czech-soft",
+    "baseline": "Latin",
+    "candidate": "CzechBest",
+    "expected": "Příliš žluťoučký kůň úpěl ďábelské ódy.\nPřečti původní slova, čísla a interpunkci.",
+    "file": "czech-soft.jpg"
+  },
+  {
+    "id": "german-clear",
+    "baseline": "Latin",
+    "candidate": "GermanBest",
+    "expected": "Grüße aus Köln: Straße, Fußgänger, Öl.\nÄpfel, Bücher, zwölf und fünfzig.",
+    "file": "german-clear.jpg"
+  },
+  {
+    "id": "german-soft",
+    "baseline": "Latin",
+    "candidate": "GermanBest",
+    "expected": "Grüße aus Köln: Straße, Fußgänger, Öl.\nÄpfel, Bücher, zwölf und fünfzig.",
+    "file": "german-soft.jpg"
+  },
+  {
+    "id": "polish-clear",
+    "baseline": "Latin",
+    "candidate": "PolishBest",
+    "expected": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\nPrzeczytaj dokładnie: 123,45 zł.",
+    "file": "polish-clear.jpg"
+  },
+  {
+    "id": "polish-soft",
+    "baseline": "Latin",
+    "candidate": "PolishBest",
+    "expected": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\nPrzeczytaj dokładnie: 123,45 zł.",
+    "file": "polish-soft.jpg"
+  },
+  {
+    "id": "greek-clear",
+    "baseline": "Greek",
+    "candidate": "GreekBest",
+    "expected": "Καλημέρα κόσμε! Τιμή: 123,45 €.\nΔιάβασε το αρχικό κείμενο.",
+    "file": "greek-clear.jpg"
+  },
+  {
+    "id": "greek-soft",
+    "baseline": "Greek",
+    "candidate": "GreekBest",
+    "expected": "Καλημέρα κόσμε! Τιμή: 123,45 €.\nΔιάβασε το αρχικό κείμενο.",
+    "file": "greek-soft.jpg"
+  },
+  {
+    "id": "vietnamese-clear",
+    "baseline": "Vietnamese",
+    "candidate": "VietnameseBest",
+    "expected": "Tiếng Việt: Cảm ơn bạn rất nhiều.\nXin giữ nguyên chữ và dấu câu.",
+    "file": "vietnamese-clear.jpg"
+  },
+  {
+    "id": "vietnamese-soft",
+    "baseline": "Vietnamese",
+    "candidate": "VietnameseBest",
+    "expected": "Tiếng Việt: Cảm ơn bạn rất nhiều.\nXin giữ nguyên chữ và dấu câu.",
+    "file": "vietnamese-soft.jpg"
+  }
+]

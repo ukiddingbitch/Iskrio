@@ -65,7 +65,7 @@ final class VideoSource implements AutoCloseable {
             do{
                 check(deadline,progress);
                 long time=extractor.getSampleTime();if(time<0)break;
-                if(++samples>100000)throw new IllegalArgumentException("This video has too many samples to import safely.");
+                if(++samples>MediaLimits.MAX_VIDEO_SAMPLES)throw new IllegalArgumentException("This video has too many samples to import safely.");
                 if(Build.VERSION.SDK_INT>=28&&extractor.getSampleSize()>buffer.capacity())throw new IllegalArgumentException("A video frame exceeds the safe import size.");
                 buffer.clear();int size=extractor.readSampleData(buffer,0);if(size<0)break;
                 total+=size;if(size>buffer.capacity()||total>40L*1024*1024)throw new IllegalArgumentException("This video exceeds the 40 MB import limit.");

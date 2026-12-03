@@ -1,0 +1,24 @@
+{
+  "version": "2.9.3",
+  "viewport": {
+    "width": 412,
+    "height": 915,
+    "scale": 2
+  },
+  "rendering": "Chromium from unmodified app web assets; synthetic demo state, including supplied OCR result",
+  "files": [
+    "gif-editor.png",
+    "meme-editor.png",
+    "my-creations.png",
+    "text-recognition.png",
+    "track-editor.png"
+  ],
+  "sourceHashes": {
+    "index.html": "a6abdd85a49c43423af8abb09249bb4759560bcde4113ddfdfc64785f7d63cc5",
+    "app.js": "cba7beb50fd6c8493315e7e20f70bb3d2288fd287d71e0dfbf7c6c885b9c2594",
+    "ocr.js": "5939b01420cf999750ddb1b1602f3d4d9b14fe0398a42020f1654d32b665d506",
+    "style.css": "e56cffb4b604a201fc68779800d04946b173d61439fc3136a9edb724cfaf7678",
+    "studio-ui.js": "70cda5f3b4027fa0f16f9accbf2b74cf72f55e23cae313e7b216f7dc88d6ed1f",
+    "studio-timeline.js": "a8a85e2e455173741a8cc0ee62e64c3f25bdf4a86e1409bf8a514c853dfd921a"
+  }
+}

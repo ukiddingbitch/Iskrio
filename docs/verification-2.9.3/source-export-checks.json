@@ -1,0 +1,15 @@
+{
+  "version": "2.9.3",
+  "versionCode": 26,
+  "cleanSourceJvmTests": 77,
+  "jvmFailures": 0,
+  "javascriptSuites": 9,
+  "debugLintErrors": 0,
+  "debugLintWarnings": 16,
+  "productionSourceFilesMatchingMainProject": 230,
+  "modelCount": 14,
+  "modelBytes": 42630934,
+  "screenshots": 5,
+  "screenshotsVisuallyReviewed": true,
+  "newSignedApkIncluded": false
+}

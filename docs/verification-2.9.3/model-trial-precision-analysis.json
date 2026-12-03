@@ -1,0 +1,370 @@
+{
+  "totals": {
+    "all": {
+      "chars": 958,
+      "words": 154,
+      "baselineEdits": 25,
+      "baselineWordEdits": 12,
+      "baselineMs": 51049,
+      "candidateEdits": 19,
+      "candidateWordEdits": 5,
+      "candidateMs": 37756,
+      "baselineCER": 0.026096033402922755,
+      "baselineWER": 0.07792207792207792,
+      "candidateCER": 0.019832985386221295,
+      "candidateWER": 0.032467532467532464
+    },
+    "english": {
+      "chars": 128,
+      "words": 22,
+      "baselineEdits": 1,
+      "baselineWordEdits": 0,
+      "baselineMs": 13402,
+      "candidateEdits": 1,
+      "candidateWordEdits": 0,
+      "candidateMs": 7405,
+      "baselineCER": 0.0078125,
+      "baselineWER": 0.0,
+      "candidateCER": 0.0078125,
+      "candidateWER": 0.0
+    },
+    "slovak": {
+      "chars": 138,
+      "words": 20,
+      "baselineEdits": 2,
+      "baselineWordEdits": 0,
+      "baselineMs": 6322,
+      "candidateEdits": 2,
+      "candidateWordEdits": 0,
+      "candidateMs": 4777,
+      "baselineCER": 0.014492753623188406,
+      "baselineWER": 0.0,
+      "candidateCER": 0.014492753623188406,
+      "candidateWER": 0.0
+    },
+    "czech": {
+      "chars": 164,
+      "words": 24,
+      "baselineEdits": 4,
+      "baselineWordEdits": 2,
+      "baselineMs": 9721,
+      "candidateEdits": 2,
+      "candidateWordEdits": 0,
+      "candidateMs": 5513,
+      "baselineCER": 0.024390243902439025,
+      "baselineWER": 0.08333333333333333,
+      "candidateCER": 0.012195121951219513,
+      "candidateWER": 0.0
+    },
+    "german": {
+      "chars": 144,
+      "words": 22,
+      "baselineEdits": 4,
+      "baselineWordEdits": 2,
+      "baselineMs": 6685,
+      "candidateEdits": 2,
+      "candidateWordEdits": 0,
+      "candidateMs": 5499,
+      "baselineCER": 0.027777777777777776,
+      "baselineWER": 0.09090909090909091,
+      "candidateCER": 0.013888888888888888,
+      "candidateWER": 0.0
+    },
+    "polish": {
+      "chars": 140,
+      "words": 20,
+      "baselineEdits": 5,
+      "baselineWordEdits": 3,
+      "baselineMs": 8611,
+      "candidateEdits": 2,
+      "candidateWordEdits": 0,
+      "candidateMs": 4641,
+      "baselineCER": 0.03571428571428571,
+      "baselineWER": 0.15,
+      "candidateCER": 0.014285714285714285,
+      "candidateWER": 0.0
+    },
+    "greek": {
+      "chars": 116,
+      "words": 18,
+      "baselineEdits": 4,
+      "baselineWordEdits": 2,
+      "baselineMs": 2339,
+      "candidateEdits": 4,
+      "candidateWordEdits": 2,
+      "candidateMs": 3282,
+      "baselineCER": 0.034482758620689655,
+      "baselineWER": 0.1111111111111111,
+      "candidateCER": 0.034482758620689655,
+      "candidateWER": 0.1111111111111111
+    },
+    "vietnamese": {
+      "chars": 128,
+      "words": 28,
+      "baselineEdits": 5,
+      "baselineWordEdits": 3,
+      "baselineMs": 3969,
+      "candidateEdits": 6,
+      "candidateWordEdits": 3,
+      "candidateMs": 6639,
+      "baselineCER": 0.0390625,
+      "baselineWER": 0.10714285714285714,
+      "candidateCER": 0.046875,
+      "candidateWER": 0.10714285714285714
+    }
+  },
+  "cases": [
+    {
+      "id": "english-clear",
+      "expected": "Invoice AB7-ZQ9 / 035\nKeep the original words, symbols and CASE.",
+      "baseline": {
+        "text": "Invoice AB7-ZQ9 / 035\nKeep the original words, symbols and CASE.",
+        "confidence": 90,
+        "ms": 8182,
+        "charEdits": 0,
+        "wordEdits": 0
+      },
+      "candidate": {
+        "text": "Invoice AB7-ZQ9 / 035\nKeep the original words, symbols and CASE.",
+        "confidence": 85,
+        "ms": 4741,
+        "charEdits": 0,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "english-soft",
+      "expected": "Invoice AB7-ZQ9 / 035\nKeep the original words, symbols and CASE.",
+      "baseline": {
+        "text": "Invoice AB7-ZQ9 / 035\n\nKeep the original words, symbols and CASE.",
+        "confidence": 91,
+        "ms": 5220,
+        "charEdits": 1,
+        "wordEdits": 0
+      },
+      "candidate": {
+        "text": "Invoice AB7-ZQ9 / 035\n\nKeep the original words, symbols and CASE.",
+        "confidence": 89,
+        "ms": 2664,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "slovak-clear",
+      "expected": "Dobrý deň, krásny svet.\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+      "baseline": {
+        "text": "Dobrý deň, krásny svet.\n\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+        "confidence": 89,
+        "ms": 3205,
+        "charEdits": 1,
+        "wordEdits": 0
+      },
+      "candidate": {
+        "text": "Dobrý deň, krásny svet.\n\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+        "confidence": 91,
+        "ms": 2608,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "slovak-soft",
+      "expected": "Dobrý deň, krásny svet.\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+      "baseline": {
+        "text": "Dobrý deň, krásny svet.\n\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+        "confidence": 89,
+        "ms": 3117,
+        "charEdits": 1,
+        "wordEdits": 0
+      },
+      "candidate": {
+        "text": "Dobrý deň, krásny svet.\n\nŽivot, šťastie, ľudia, čučoriedky a čokoláda.",
+        "confidence": 91,
+        "ms": 2169,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "czech-clear",
+      "expected": "Příliš žluťoučký kůň úpěl ďábelské ódy.\nPřečti původní slova, čísla a interpunkci.",
+      "baseline": {
+        "text": "Příliš žluťoučký kůň úpěl dábelské ódy.\n\nPřečti původní slova, čísla a interpunkci.",
+        "confidence": 80,
+        "ms": 4722,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Příliš žluťoučký kůň úpěl ďábelské ódy.\n\nPřečti původní slova, čísla a interpunkci.",
+        "confidence": 90,
+        "ms": 3081,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "czech-soft",
+      "expected": "Příliš žluťoučký kůň úpěl ďábelské ódy.\nPřečti původní slova, čísla a interpunkci.",
+      "baseline": {
+        "text": "Příliš žluťoučký kůň úpěl dábelské ódy.\n\nPřečti původní slova, čísla a interpunkci.",
+        "confidence": 82,
+        "ms": 4999,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Příliš žluťoučký kůň úpěl ďábelské ódy.\n\nPřečti původní slova, čísla a interpunkci.",
+        "confidence": 91,
+        "ms": 2432,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "german-clear",
+      "expected": "Grüße aus Köln: Straße, Fußgänger, Öl.\nÄpfel, Bücher, zwölf und fünfzig.",
+      "baseline": {
+        "text": "Grüße aus Köln: Straße, Fußgänger, ÖI.\n\nÄpfel, Bücher, zwölf und fünfzig.",
+        "confidence": 87,
+        "ms": 3302,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Grüße aus Köln: Straße, Fußgänger, Öl.\n\nÄpfel, Bücher, zwölf und fünfzig.",
+        "confidence": 90,
+        "ms": 2695,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "german-soft",
+      "expected": "Grüße aus Köln: Straße, Fußgänger, Öl.\nÄpfel, Bücher, zwölf und fünfzig.",
+      "baseline": {
+        "text": "Grüße aus Köln: Straße, Fußgänger, ÖI.\n\nÄpfel, Bücher, zwölf und fünfzig.",
+        "confidence": 84,
+        "ms": 3383,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Grüße aus Köln: Straße, Fußgänger, Öl.\n\nÄpfel, Bücher, zwölf und fünfzig.",
+        "confidence": 85,
+        "ms": 2804,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "polish-clear",
+      "expected": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\nPrzeczytaj dokładnie: 123,45 zł.",
+      "baseline": {
+        "text": "Zażółć gęślą jaźń. Łódź, Żżółw, śnieg.\n\nPrzeczytaj dokładnie: 123,45 Zł.",
+        "confidence": 80,
+        "ms": 4168,
+        "charEdits": 3,
+        "wordEdits": 2
+      },
+      "candidate": {
+        "text": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\n\nPrzeczytaj dokładnie: 123,45 zł.",
+        "confidence": 88,
+        "ms": 2616,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "polish-soft",
+      "expected": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\nPrzeczytaj dokładnie: 123,45 zł.",
+      "baseline": {
+        "text": "Zażółć gęślą jaźń. Łódź, Żżółw, śnieg.\n\nPrzeczytaj dokładnie: 123,45 zł.",
+        "confidence": 82,
+        "ms": 4443,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Zażółć gęślą jaźń. Łódź, żółw, śnieg.\n\nPrzeczytaj dokładnie: 123,45 zł.",
+        "confidence": 91,
+        "ms": 2025,
+        "charEdits": 1,
+        "wordEdits": 0
+      }
+    },
+    {
+      "id": "greek-clear",
+      "expected": "Καλημέρα κόσμε! Τιμή: 123,45 €.\nΔιάβασε το αρχικό κείμενο.",
+      "baseline": {
+        "text": "Καλημέρα κόσμε! Τιμή: 123,45 Ε.\n\nΔιάβασε το αρχικό κείμενο.",
+        "confidence": 89,
+        "ms": 1065,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Καλημέρα κόσμε! Τιμή: 123,45 Ε.\n\nΔιάβασε το αρχικό κείμενο.",
+        "confidence": 84,
+        "ms": 1804,
+        "charEdits": 2,
+        "wordEdits": 1
+      }
+    },
+    {
+      "id": "greek-soft",
+      "expected": "Καλημέρα κόσμε! Τιμή: 123,45 €.\nΔιάβασε το αρχικό κείμενο.",
+      "baseline": {
+        "text": "Καλημέρα κόσμε! Τιμή: 123,45 Ε.\n\nΔιάβασε το αρχικό κείμενο.",
+        "confidence": 89,
+        "ms": 1274,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Καλημέρα κόσμε! Τιμή: 123,45 Ε.\n\nΔιάβασε το αρχικό κείμενο.",
+        "confidence": 85,
+        "ms": 1478,
+        "charEdits": 2,
+        "wordEdits": 1
+      }
+    },
+    {
+      "id": "vietnamese-clear",
+      "expected": "Tiếng Việt: Cảm ơn bạn rất nhiều.\nXin giữ nguyên chữ và dấu câu.",
+      "baseline": {
+        "text": "Tiềng Việt: Cảm ơn bạn rất nhiều.\n\nXin giữ nguyên chữ và dầu câu.",
+        "confidence": 85,
+        "ms": 1802,
+        "charEdits": 3,
+        "wordEdits": 2
+      },
+      "candidate": {
+        "text": "Tiếng Việt: Cảm ơn bạn rất nhièu.\n\nXin giữ nguyên chữ và dáu câu.",
+        "confidence": 83,
+        "ms": 3657,
+        "charEdits": 3,
+        "wordEdits": 2
+      }
+    },
+    {
+      "id": "vietnamese-soft",
+      "expected": "Tiếng Việt: Cảm ơn bạn rất nhiều.\nXin giữ nguyên chữ và dấu câu.",
+      "baseline": {
+        "text": "Tiếng Việt: Cảm ơn bạn rất nhiều.\n\nXin giữ nguyên chữ và dáu câu.",
+        "confidence": 87,
+        "ms": 2167,
+        "charEdits": 2,
+        "wordEdits": 1
+      },
+      "candidate": {
+        "text": "Tiếng Việt: Cảm ơn bạn rất nhiều.\n\nXin giữ nguyên chữ và dầáu câu.",
+        "confidence": 88,
+        "ms": 2982,
+        "charEdits": 3,
+        "wordEdits": 1
+      }
+    }
+  ]
+}

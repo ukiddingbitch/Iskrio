@@ -1,0 +1,6 @@
+package sk.iskrio.studio;
+import org.junit.Test;import static org.junit.Assert.*;import java.io.*;
+public class ImportFailureTest {
+ @Test public void separatesSourceRestrictionsFromConnectivity(){assertEquals(ImportFailure.Reason.AUTH,ImportFailure.youtube("Sign in to confirm you are not a bot").reason);assertEquals(ImportFailure.Reason.SOURCE,ImportFailure.youtube("HTTP Error 403 Forbidden").reason);assertEquals(ImportFailure.Reason.FORMAT,ImportFailure.youtube("Requested format is not available").reason);assertEquals(ImportFailure.Reason.RATE_LIMIT,ImportFailure.youtube("HTTP 429").reason);assertEquals(ImportFailure.Reason.UNAVAILABLE,ImportFailure.youtube("Video unavailable").reason);}
+ @Test public void preservesActionableFailuresAcrossTheBridge(){ImportFailure cause=new ImportFailure(ImportFailure.Reason.LIMIT,"Choose a YouTube video up to 30 minutes long.");assertEquals(cause.getMessage(),ImportFailure.message(new IOException("internal",cause)));assertTrue(ImportFailure.message(new IOException("open failed: ENOSPC")).contains("storage"));assertTrue(ImportFailure.message(new java.net.SocketTimeoutException()).contains("responding"));assertFalse(ImportFailure.message(new IOException("bad format")).contains("Check your connection"));}
+}

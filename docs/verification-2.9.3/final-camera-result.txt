@@ -1,0 +1,2 @@
+INSTRUMENTATION_RESULT: report={"fullPhotoUriRecoveredExactly":true,"clipDataAccepted":true,"remoteUriRejected":true,"cancelledStatusPhotoReview":true,"reviewRestored":true,"discardHonored":true,"confirmedUriProcessedAndCleaned":true,"earlyCancelDeferredUntilCameraReturns":true,"emptyCancelHonored":true}
+INSTRUMENTATION_CODE: -1

@@ -28,7 +28,7 @@ final class StudioLinkMedia {
   try{
    List<String> args=new ArrayList<>(Arrays.asList("-hide_banner","-y","-nostdin","-loglevel","error","-threads","2","-filter_threads","1"));
    if(android.os.Build.SUPPORTED_ABIS.length>0&&"arm64-v8a".equals(android.os.Build.SUPPORTED_ABIS[0]))args.addAll(Arrays.asList("-cpuflags","0"));
-   args.addAll(Arrays.asList("-protocol_whitelist","file,pipe","-ignore_loop","1","-i",source.getAbsolutePath(),"-vf","scale=ceil(iw/2)*2:ceil(ih/2)*2:flags=lanczos,fps=30,format=yuv420p","-an","-c:v","libx264","-preset","veryfast","-crf","18","-threads","2","-t","600","-fs","1073741824","-movflags","+faststart",out.getAbsolutePath()));
+   args.addAll(Arrays.asList("-protocol_whitelist","file,pipe","-ignore_loop","1","-i",source.getAbsolutePath(),"-vf","scale=ceil(iw/2)*2:ceil(ih/2)*2:flags=lanczos,fps=30,format=yuv420p","-an","-c:v","libx264","-preset","veryfast","-crf","18","-threads","2","-t","1800","-fs","2147483648","-movflags","+faststart",out.getAbsolutePath()));
    FFmpegSession session=FFmpegKit.executeWithArguments(args.toArray(new String[0]));
    if(cancelled.get())throw new CancellationException();
    if(!ReturnCode.isSuccess(session.getReturnCode())||out.length()==0)throw new IOException("Could not convert this GIF into an editable video.");
@@ -41,7 +41,7 @@ final class StudioLinkMedia {
   if(cancelled.get())throw new CancellationException();
   File out=File.createTempFile("studio-audio-",".m4a",context.getCacheDir());boolean complete=false;
   try{
-   FFmpegSession session=FFmpegKit.executeWithArguments(new String[]{"-hide_banner","-y","-nostdin","-loglevel","error","-protocol_whitelist","file,pipe","-i",source.getAbsolutePath(),"-map","0:a:0","-vn","-c:a","aac","-b:a","192k","-ar","48000","-ac","2","-threads","2","-t","600","-fs","1073741824","-movflags","+faststart",out.getAbsolutePath()});
+   FFmpegSession session=FFmpegKit.executeWithArguments(new String[]{"-hide_banner","-y","-nostdin","-loglevel","error","-protocol_whitelist","file,pipe","-i",source.getAbsolutePath(),"-map","0:a:0","-vn","-c:a","aac","-b:a","192k","-ar","48000","-ac","2","-threads","2","-t","1800","-fs","2147483648","-movflags","+faststart",out.getAbsolutePath()});
    if(cancelled.get())throw new CancellationException();
    if(!ReturnCode.isSuccess(session.getReturnCode())||out.length()==0)throw new IOException("Could not extract this audio.");
    complete=true;return out;

@@ -11,7 +11,7 @@ final class AudioOnlyDownload {
  private static final class Range {final long offset;final int first;int count,size;Range(long offset,int first,int size){this.offset=offset;this.first=first;this.size=size;count=1;}}
  static long copyRanges(long fileSize,RemoteAudioSource.Reader reader,File output,IntConsumer progress,Runnable check)throws Exception {
   Mp4AudioMap map=Mp4AudioMap.read(fileSize,reader);List<Range> ranges=new ArrayList<>();long bytes=0;
-  for(int i=0;i<map.sizes.length;i++){if(map.times[i]<0)continue;if(map.times[i]>=600000000L)break;int size=map.sizes[i];if(size<1||size>512*1024)throw new IllegalArgumentException("Unsupported audio packet size.");Range last=ranges.isEmpty()?null:ranges.get(ranges.size()-1);if(last!=null&&last.offset+last.size==map.offsets[i]&&last.size+size<=512*1024){last.size+=size;last.count++;}else ranges.add(new Range(map.offsets[i],i,size));bytes+=size;}
+  for(int i=0;i<map.sizes.length;i++){if(map.times[i]<0)continue;if(map.times[i]>=1800000000L)break;int size=map.sizes[i];if(size<1||size>512*1024)throw new IllegalArgumentException("Unsupported audio packet size.");Range last=ranges.isEmpty()?null:ranges.get(ranges.size()-1);if(last!=null&&last.offset+last.size==map.offsets[i]&&last.size+size<=512*1024){last.size+=size;last.count++;}else ranges.add(new Range(map.offsets[i],i,size));bytes+=size;}
   if(ranges.isEmpty())throw new IllegalArgumentException("This source has no readable audio.");
   ExecutorService pool=Executors.newFixedThreadPool(4);Map<Integer,Future<byte[]>> waiting=new HashMap<>();MediaMuxer muxer=null;boolean started=false,complete=false;
   try{

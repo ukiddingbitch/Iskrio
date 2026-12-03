@@ -14,6 +14,8 @@ final class ExtractorProxy implements AutoCloseable {
  private final Semaphore slots=new Semaphore(8);
  private final BooleanSupplier allowed;
  private volatile boolean closed;
+ private volatile long lastActivity=System.nanoTime();
+ long idleMillis(){return TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-lastActivity);}
  ExtractorProxy(BooleanSupplier allowed)throws IOException {this.allowed=allowed;server=new ServerSocket(0,8,InetAddress.getByName("127.0.0.1"));pool.execute(()->{while(!closed){try{Socket local=server.accept();sockets.add(local);if(!slots.tryAcquire()){sockets.remove(local);local.close();continue;}pool.execute(()->{try{tunnel(local);}finally{slots.release();sockets.remove(local);try{local.close();}catch(IOException ignored){}}});}catch(Exception e){if(!closed)close();}}});}
  String url(){return "http://127.0.0.1:"+server.getLocalPort();}
  static boolean permittedHost(String h){return h.equals("youtube.com")||h.endsWith(".youtube.com")||h.equals("youtu.be")||h.endsWith(".googlevideo.com")||h.equals("googlevideo.com")||h.endsWith(".ytimg.com")||h.equals("ytimg.com")||h.equals("youtubei.googleapis.com");}
@@ -28,6 +30,6 @@ final class ExtractorProxy implements AutoCloseable {
   Socket upstream=remote;Future<?> back=pool.submit(()->{try{copy(upstream.getInputStream(),clientOut);}catch(IOException ignored){}finally{try{local.close();}catch(IOException ignored){}}});
   try{copy(in,remote.getOutputStream());}finally{back.cancel(true);}
  }catch(Exception ignored){}finally{if(remote!=null){sockets.remove(remote);try{remote.close();}catch(IOException ignored){}}}}
- private void copy(InputStream in,OutputStream out)throws IOException {byte[] b=new byte[16384];int n;while((n=in.read(b))!=-1){check();out.write(b,0,n);out.flush();}}
+ private void copy(InputStream in,OutputStream out)throws IOException {byte[] b=new byte[16384];int n;while((n=in.read(b))!=-1){check();lastActivity=System.nanoTime();out.write(b,0,n);out.flush();}}
  @Override public void close(){closed=true;try{server.close();}catch(IOException ignored){}for(Socket socket:sockets)try{socket.close();}catch(IOException ignored){}sockets.clear();pool.shutdownNow();}
 }

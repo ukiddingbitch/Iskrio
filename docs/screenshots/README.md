@@ -1,7 +1,9 @@
-# Screenshot provenance
+# Screenshot provenance — 2.9.3
 
-The PNG files capture the Iskrio 2.7 editor UI rendered from the same app assets in Chromium at a 412 × 915 CSS-pixel viewport (2× density). They are UI screenshots, not pictures captured from a physical Android phone. Device rendering may differ.
+All five PNGs render the current, unmodified Iskrio 2.9.3 web assets in Chromium at 412 × 915 CSS pixels and 2× density. They are UI captures, not physical Android-device screenshots. Android fonts, rendering and available space can differ.
 
-The demonstration landscapes were drawn procedurally for these captures. The library, captions, Track arrangement and illustrative waveform are demo data. No personal project, social-media post, third-party photograph or proprietary editor asset is included. The screenshots and original demo artwork use the Iskrio-authored MIT grant.
+The library, meme/GIF captions, photo-based Track arrangement and illustrative audio waveform are synthetic demo state. Landscapes were drawn procedurally. No personal projects, third-party photographs or downloaded social-media posts are included. Demo data is not installed into the application or its initially empty personal Templates/library.
 
-text-recognition.png was captured from the Iskrio 2.8.1 WebView on the x86_64 Android emulator after selecting an original synthetic English/Slovak text image. It shows the actual photo preview and recognized editable text. It contains no personal photograph, social-media content or third-party artwork. The older editor captures remain for reference and do not show every current navigation/control change.
+Text shows a synthetic English image and a supplied demo OCR result to demonstrate the current continuous text/preview interface. Chromium did not run the Android OCR engine. Native OCR/camera/lifecycle checks are recorded separately under docs/verification-2.9.3/.
+
+Screenshots and original demo artwork use the Iskrio-authored MIT grant. Dimensions and source-asset hashes are recorded in capture-metadata.json.

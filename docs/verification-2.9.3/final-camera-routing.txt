@@ -1,0 +1,2 @@
+INSTRUMENTATION_RESULT: report={"unadvertisedLauncherExcluded":true,"explicitCaptureBeforeImplicitDispatch":true,"fullResolutionOutputAndGrants":true,"typedCapturePreferred":true,"chooserNotCamera":true,"missingCamera":true,"securityDenial":true}
+INSTRUMENTATION_CODE: -1

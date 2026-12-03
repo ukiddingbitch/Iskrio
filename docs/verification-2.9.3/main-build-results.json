@@ -1,0 +1,34 @@
+{
+  "unitTests": 77,
+  "failures": 0,
+  "lint": {
+    "debug": {
+      "Error": 0,
+      "Fatal": 0,
+      "Warning": 16
+    },
+    "release": {
+      "Error": 0,
+      "Fatal": 0,
+      "Warning": 16
+    }
+  },
+  "debugApk": {
+    "bytes": 131150680,
+    "sha256": "64b8573667ec642a96536161d88032e31fc69b4684a4fed39bafba335f6cf868"
+  },
+  "testedStageMatchesMainCodeAndResources": {
+    "classes.dex": true,
+    "classes2.dex": true,
+    "classes4.dex": true,
+    "classes5.dex": true,
+    "classes6.dex": true,
+    "classes3.dex": true,
+    "AndroidManifest.xml": true,
+    "resources.arsc": true
+  },
+  "testedStageMatchesMainRuntimeAssets": {
+    "count": 103,
+    "allMatch": true
+  }
+}

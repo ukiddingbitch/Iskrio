@@ -1,15 +1,18 @@
 # Privacy and permissions
 
-Editing, playback, projects, waveform analysis, GIF decoding, effects, recording and export run locally. The app has no account flow, advertising SDK, analytics integration, generative AI or cloud processing service. Photo-to-text uses bundled English/Slovak Tesseract models without network access or model downloads. Project files and selected media are not uploaded by these workflows.
+Editing, playback, projects, waveforms, GIF decoding, effects, recording, OCR and export run locally. The app has no account flow, advertising SDK, analytics integration, generative AI or cloud processing service. OCR models are bundled; recognizing text does not download a model or upload a photograph.
 
-The manifest declares INTERNET, CAMERA and RECORD_AUDIO. Camera permission is requested when opening the private in-app CameraX screen; leaving that screen releases the camera. It does not depend on an external camera app. Android's document picker provides access to user-selected files; no broad storage permission is requested. Microphone recording is explicit and stops when the app leaves the foreground.
+| Access | Purpose |
+| --- | --- |
+| INTERNET | Explicit optional public HTTPS media import |
+| RECORD_AUDIO | User-started local recording, requested at runtime |
+| External camera | Capture through a temporary private-file URI grant; the camera app manages its own permission |
+| Document picker | User-selected files and export destinations, without broad storage permission |
 
-Optional HTTPS link imports require the Internet access switch. The native importer enforces a gate, public-address DNS/URL checks, bounded redirects/body sizes, cancellation and connection cleanup. The gate turns off and the session closes before downloaded media are decoded. Importing contacts the chosen source host, which receives the request/IP and URL parameters. Projects retain local media rather than live download links.
+Iskrio does not declare CAMERA. Temporary captures are removed after processing/cancellation; abandoned old captures are cleaned at startup. The visible photograph and recognized text stay in the current session, outside project backups/gallery history. Users can copy the recognized text; process death can discard the result. Microphone recording stops when the app leaves the foreground.
 
-The switch is an application control, not an OS firewall and not revocation of Android's normal INTERNET permission. Sources requiring authentication, DRM, streaming manifests or unsupported media indexing may be unavailable. Keep Android and WebView updated; bounded parsing is not a guarantee against all malformed media or platform decoder bugs.
+Optional link imports require the Internet access switch. The importer enforces public-address URL/DNS checks, bounded redirects/body sizes, cancellation and connection cleanup. YouTube metadata uses bundled yt-dlp through a restricted temporary CONNECT proxy; media comes through guarded OkHttp. No login cookies, runtime self-update or remote plugin installation is enabled. Turning access off closes the session and cancels all concurrent requests. The gate closes before local muxing/decoding and after success/error/cancellation or activity stop. Saved projects contain local media rather than live links.
 
-## Photo-to-text and YouTube
+The source platform/CDN receives the request, IP address and URL parameters during import. Input limits are 30 minutes and 2 GiB aggregate. Private, login/age-restricted, live, DRM or unsupported streaming sources may be unavailable; external platforms can change.
 
-Captured photos use private temporary files removed after processing/cancellation. The source preview and editable text stay in memory for the current session, outside project backups and the gallery. Users can copy the recognized text; restarting the app can discard the transient result.
-
-YouTube import uses bundled yt-dlp metadata extraction through a temporary CONNECT-only proxy restricted to public YouTube/CDN HTTPS hosts; guarded OkHttp downloads the media. Cancellation or gate shutdown closes the proxy and stops the extractor. The gate closes before local muxing/decoding. There are no login cookies, runtime self-updates or remote plugins. Imports contact the selected platform and its CDN hosts. Public YouTube video/Shorts imports are limited to 10 minutes and 1 GiB total; private, age/login-restricted, live and DRM input is unsupported. External platform changes can prevent imports.
+The switch does not revoke Android's normal INTERNET permission and is not an OS firewall. Document-picker cloud providers have their own network behavior. Keep Android/WebView updated; bounded parsing does not guarantee protection from every malformed-media or platform-decoder bug.
