@@ -1,25 +1,35 @@
-# Updating the supplied 2.8.1 repository to 2.9.3
+# Incremental GitHub update — 2.9.3 to 2.9.4
 
-This complete source package was compared with the supplied Iskrio-main.zip. Upload the extracted contents at the repository root, where app/, gradle/ and README.md belong. Do not commit the transport ZIP or introduce an extra nested project folder. Preserve .git when updating a local clone.
+This update was compared with the supplied Iskrio-main.zip (version 2.9.3 / code 26). It contains only replacement/new public files for 2.9.4 / code 27; it is not a complete standalone project.
 
-## Delete three obsolete files
+1. Extract the update ZIP.
+2. Open your repository root, where app/, docs/ and README.md already exist.
+3. Upload the extracted contents there, preserving their paths and replacing files with the same names. Upload the contents, not a containing folder or the ZIP itself.
+4. Keep every other existing repository file. No files need deleting for this comparison.
 
-Uploading replacements does not remove old files from GitHub. Delete:
+Existing screenshots and web editor assets are unchanged, so new screenshots are unnecessary. The public README layout, licensing, GitHub templates, privacy documentation and JS runner are preserved. Internal historical diagnostics, build outputs, APKs, local SDK/IDE settings and private signing material are excluded. No remote upload was performed automatically.
+
+## Included files
+
+13 replacements and 5 new files.
 
 ```text
-app/src/main/java/sk/iskrio/studio/TextCameraActivity.java
-app/src/main/assets/ocr/eng.traineddata
-app/src/main/assets/ocr/slk.traineddata
+CHANGELOG.md
+README.md
+app/build.gradle
+app/src/androidTest/java/sk/iskrio/studio/OfflineMediaTest.java
+app/src/androidTest/java/sk/iskrio/studio/OverlayExportChecks.java
+app/src/main/java/sk/iskrio/studio/ExportProgress.java
+app/src/main/java/sk/iskrio/studio/StudioEngine.java
+app/src/main/java/sk/iskrio/studio/StudioExportPlan.java
+app/src/test/java/sk/iskrio/studio/ExportProgressTest.java
+app/src/test/java/sk/iskrio/studio/StudioExportPlanTest.java
+docs/FFMPEG-SOURCES.md
+docs/FIXES-2.9.4.md
+docs/GITHUB-UPDATE.md
+docs/RELEASE.md
+docs/REPOSITORY.md
+docs/TESTING.md
+docs/VERIFICATION.md
+docs/verification/export-2.9.4.json
 ```
-
-The old activity uses removed CameraX dependencies and must not remain in the new source tree. The old two models are replaced by the current bundled set.
-
-## Included updates
-
-- Current 2.9.3/code 26 Java/JavaScript source, tests, synthetic fixtures and pinned OCR assets.
-- External-camera result recovery, automatic multi-script OCR with measured precision models, eligible single-pass MP4 preview/export and bounded concurrent YouTube ranges.
-- 30-minute/2-GiB limits, updated architecture/privacy/testing/licensing/release documentation and verification scope.
-- Five fresh 2.9.3 UI screenshots using original synthetic demo content, with provenance.
-- Existing issue/PR templates, repository guidance and the dependency-free JS test runner.
-
-No builds, APKs, SDK paths, IDE caches, .git history, private signing/recovery material or internal reverse-engineering dumps are included. Build/sign release APKs separately with the original release key for compatible updates. Preserve required dependency source access/notices with binary redistribution. No remote repository/release was modified automatically.

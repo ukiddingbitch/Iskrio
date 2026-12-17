@@ -1,0 +1,166 @@
+{
+  "version": "2.9.4",
+  "versionCode": 27,
+  "environment": "Offline x86_64 Pixel 4 Android API 37 emulator, software H.264 encoder, synthetic H.264/AAC source",
+  "method": "Single sequential run per scenario. 320x180 at 30 FPS for old/new frame comparison; additional optimized-only 640x360 run. Timings are fixture measurements, not phone benchmarks.",
+  "baseline640": "Original 2.9.3 static-overlay export exceeded the 150-second timeout during a cold emulator run; this is not used as a comparable speed measurement.",
+  "cases": [
+    {
+      "kind": "static",
+      "elapsedMs": 3234,
+      "bytes": 260108,
+      "worstFrameMse": 26.757899305555554,
+      "comparedFrames": 4,
+      "longestProgressGapMs": 652,
+      "decode": {
+        "videoStreams": 1,
+        "audioStreams": 1,
+        "decodedBytes": 11133952,
+        "audioRms": 0.06234539457237995
+      },
+      "renderProgress": [
+        80,
+        90,
+        94
+      ],
+      "baselineMs": 24304,
+      "speedup": 7.52
+    },
+    {
+      "kind": "animated",
+      "elapsedMs": 11398,
+      "bytes": 282946,
+      "worstFrameMse": 25.725694444444443,
+      "comparedFrames": 4,
+      "longestProgressGapMs": 2666,
+      "decode": {
+        "videoStreams": 1,
+        "audioStreams": 1,
+        "decodedBytes": 11133952,
+        "audioRms": 0.06234539457237995
+      },
+      "renderProgress": [
+        71,
+        73,
+        75,
+        76,
+        78,
+        80,
+        82,
+        83,
+        85,
+        87,
+        88,
+        90,
+        91,
+        93,
+        94
+      ],
+      "baselineMs": 17700,
+      "speedup": 1.55
+    },
+    {
+      "kind": "underlay",
+      "elapsedMs": 7908,
+      "bytes": 267539,
+      "worstFrameMse": 0,
+      "comparedFrames": 4,
+      "longestProgressGapMs": 2169,
+      "decode": {
+        "videoStreams": 1,
+        "audioStreams": 1,
+        "decodedBytes": 11133952,
+        "audioRms": 0.062345410196341995
+      },
+      "renderProgress": [
+        81,
+        90,
+        94
+      ],
+      "baselineMs": 9420,
+      "speedup": 1.19
+    },
+    {
+      "kind": "split-range",
+      "elapsedMs": 6079,
+      "bytes": 121944,
+      "worstFrameMse": 0,
+      "comparedFrames": 3,
+      "longestProgressGapMs": 1347,
+      "decode": {
+        "videoStreams": 1,
+        "audioStreams": 1,
+        "decodedBytes": 5564928,
+        "audioRms": 0.06221610947580147
+      },
+      "renderProgress": [
+        79,
+        90,
+        94
+      ],
+      "baselineMs": 15743,
+      "speedup": 2.59
+    },
+    {
+      "kind": "static-hd",
+      "elapsedMs": 5939,
+      "bytes": 387188,
+      "worstFrameMse": 0,
+      "comparedFrames": 0,
+      "longestProgressGapMs": 1085,
+      "decode": {
+        "videoStreams": 1,
+        "audioStreams": 1,
+        "decodedBytes": 42237952,
+        "audioRms": 0.06234539457237995
+      },
+      "renderProgress": [
+        74,
+        78,
+        84,
+        89,
+        94
+      ]
+    }
+  ],
+  "cancellation": {
+    "passed": true,
+    "cancelMs": 111
+  },
+  "checks": {
+    "jvmTests": 83,
+    "javascriptSuites": 9,
+    "lintErrors": 0,
+    "lintWarnings": 16
+  },
+  "sources": {
+    "app/src/main/java/sk/iskrio/studio/StudioEngine.java": "fd6b9cec5e6382cf516a2fd34ea86e03e3d4f0e3974b2f6573aec9ed28a5d41f",
+    "app/src/main/java/sk/iskrio/studio/StudioExportPlan.java": "d2899e4aa93300cc2d5d44e8c6a16cbeb7f2357948ab37bd1bab2ad4abaa30ce",
+    "app/src/main/java/sk/iskrio/studio/ExportProgress.java": "b73a74f41986c64c89c6b769b0377a5a058aa72d1ba6e6014986e1aeb0f0e80c",
+    "app/src/androidTest/java/sk/iskrio/studio/OverlayExportChecks.java": "c6b62b328462407a320a2723917cf3dd179e1cd2ec3a0ddb0f4fe15ea9bc0f7e"
+  },
+  "formatChecks": {
+    "formats": [
+      {
+        "format": "gif",
+        "bytes": 1278956,
+        "frames": 120,
+        "durationMs": 4000
+      },
+      {
+        "format": "png",
+        "bytes": 22298
+      },
+      {
+        "format": "wav",
+        "bytes": 768078,
+        "decode": {
+          "videoStreams": 0,
+          "audioStreams": 1,
+          "decodedBytes": 768000,
+          "audioRms": 0.06244205851871417
+        }
+      }
+    ]
+  }
+}

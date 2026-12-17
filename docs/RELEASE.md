@@ -1,6 +1,6 @@
 # Building signed releases
 
-Version 2.9.3 uses versionCode 26. Release builds explicitly disable application/JNI debugging; WebView remote debugging is enabled only in debug builds. Debug builds remain available for development. This source package does not contain a signed APK or private signing material.
+Version 2.9.4 uses versionCode 27. Release builds explicitly disable application/JNI debugging; WebView remote debugging is enabled only in debug builds. Debug builds remain available for development. This source package does not contain a signed APK or private signing material.
 
 ## Local Windows signing setup
 

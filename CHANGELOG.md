@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.4
+
+- Process static text, sticker and image overlay pixels once and repeat the prepared frame only during the layer timing window. Bound animated PNG inputs to the project duration.
+- Reuse the prepared full-frame video when Track ordering permits, avoiding blank-timeline and redundant composition encodes. Retain the full renderer for transformed videos and graphics beneath video.
+- Report monotonic export progress from per-session encoded timeline time; cancel only the active render session.
+- Add native picture-order, keyframe, timing, section-export, audio-decode and cancellation regressions, plus focused planning/progress tests.
+
 ## 2.9.3
 
 - Try advertised capture components before implicit camera launch; defer premature cancellation and keep the output URI usable until the external camera returns.

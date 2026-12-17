@@ -7,7 +7,13 @@ bash ./gradlew testDebugUnitTest compileDebugJavaWithJavac lintDebug
 node tools/test-js.mjs
 ```
 
-Use gradlew.bat on Windows. The clean source copy was checked without local.properties by supplying the SDK through ANDROID_HOME. Current source passes 77 JVM tests and nine dependency-free JavaScript suites. Debug/release lint on the development project reports zero errors and 16 warnings; debug assembly and release Java compilation passed. Debug tests require no private release credentials.
+Use gradlew.bat on Windows. The clean source copy was checked without local.properties by supplying the SDK through ANDROID_HOME. Current source passes 83 JVM tests and nine dependency-free JavaScript suites. Debug/release lint on the development project reports zero errors and 16 warnings; debug assembly and release Java compilation passed. Debug tests require no private release credentials.
+
+## Recorded native checks — 2.9.4
+
+Offline emulator checks cover static and animated overlays, original Track occlusion, timing windows, selected-section exports, full MP4 video/audio decoding, non-silent PCM, GIF/PNG/WAV outputs and active-session cancellation. See FIXES-2.9.4.md and verification/export-2.9.4.json. Prior 2.9.3 native checks below were not repeated as part of this focused update.
+
+`overlay-export` needs a redistributable H.264/AAC synthetic fixture at `cache/overlay-source.mp4`. For old/new image comparisons, run the current test APK against 2.9.3 first, then upgrade to 2.9.4 without clearing private cache. `overlay-formats` uses the same fixture for GIF/PNG/WAV checks. Tests modify app-private data and belong on a disposable emulator.
 
 ## Recorded native checks — 2.9.3
 

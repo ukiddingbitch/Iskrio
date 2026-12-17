@@ -1,6 +1,6 @@
 <h1 align="center">Iskrio</h1>
 <p align="center"><strong>Make memes. Cut videos. Create GIFs. Keep your work local.</strong></p>
-<p align="center">Android 8.0+ · Portrait editor · Java + JavaScript · Version 2.9.3</p>
+<p align="center">Android 8.0+ · Portrait editor · Java + JavaScript · Version 2.9.4</p>
 
 Iskrio is an open-source Android creative studio with meme, image, GIF, video and audio editing in one app. Editing, playback, rendering and export run on the device. There are no ads, accounts, subscriptions, app watermarks or generative AI tools.
 
@@ -18,9 +18,17 @@ Optional **Import link** downloads supported public media only after you turn on
 </tr>
 </table>
 
-These screenshots render the current 2.9.3 web editor assets in Chromium with original synthetic demo projects. They are UI captures, not physical-device photographs; Android rendering can differ. The Text preview uses a synthetic source image and a supplied demo result. Actual offline OCR was checked separately in the native regression corpus. No personal media or downloaded social-media posts are included.
+These screenshots render the 2.9.3 web editor assets, unchanged in 2.9.4, in Chromium with original synthetic demo projects. They are UI captures, not physical-device photographs; Android rendering can differ. The Text preview uses a synthetic source image and a supplied demo result. Actual offline OCR was checked separately in the native regression corpus. No personal media or downloaded social-media posts are included.
 
 <p align="center"><img src="docs/screenshots/text-recognition.png" width="290" alt="Current Text page with a synthetic source image and continuous editable text"></p>
+
+## New in 2.9.4
+
+- Faster video exports with static text, stickers and images: prepare overlay pixels once and skip redundant encodes when Track ordering permits.
+- Continuous, monotonic rendering progress and cancellation of the active export session.
+- Preserve timed graphics, animated transforms, Track underlays, output quality and local processing.
+
+A single 320x180 emulator fixture improved from 24.3 to 3.2 seconds; this is not a general phone benchmark. See [measured export checks](docs/FIXES-2.9.4.md).
 
 ## What you can make
 
@@ -71,7 +79,7 @@ The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. For a
 node tools/test-js.mjs
 ```
 
-Version 2.9.3 passed **77 JVM tests**, **9 JavaScript suites**, debug assembly, release Java compilation and debug/release lint with zero errors (16 warnings). Native checks covered automatic OCR on 38 synthetic images, capture-result recovery/cancellation, byte-exact ranged transfer and cancellation of all concurrent requests, short export picture/audio checks, a complete 601-second export and an actual 490-second YouTube import with independently decoded video/audio. The affected physical-camera return still needs confirmation with the updated APK. These are focused recorded checks, not a guarantee for every device or edit combination.
+Version 2.9.4 passed **83 JVM tests**, **9 JavaScript suites**, debug assembly, release compilation/assembly and debug/release lint with zero errors (16 existing warnings). Focused offline native checks covered static and animated graphics, Track underlays, selected-section export, independent video/audio decoding, GIF/PNG/WAV output and cancellation. The release APK was verified with debugging disabled and the original release certificate. Earlier OCR, camera and transfer checks are recorded separately and were not repeated for this export update. Physical ARM64 verification remains pending; these checks do not guarantee every device or edit combination.
 
 See [testing](docs/TESTING.md) for scope and optional native integration checks.
 
@@ -118,7 +126,7 @@ tools/test-js.mjs       Dependency-free JavaScript test runner
 
 ## Updating an existing repository
 
-Upload the extracted source contents at the repository root, not the ZIP or an extra nested project folder. When replacing the supplied 2.8.1 tree, also delete the three obsolete files listed in [the update checklist](docs/GITHUB-UPDATE.md); uploading new files alone does not delete them. No APK, signing key, local SDK path or build cache is included.
+For the supplied 2.9.3 repository, extract the 2.9.4 update ZIP and upload its contents at the repository root, where `app/`, `docs/` and `README.md` belong. Preserve existing files that are absent from this incremental update. No deletions are required for this comparison. See [the update checklist](docs/GITHUB-UPDATE.md). The transport ZIP, APKs, signing keys, SDK paths and build caches do not belong in the source tree.
 
 ## Contributing
 

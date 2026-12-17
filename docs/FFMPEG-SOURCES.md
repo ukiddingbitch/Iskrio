@@ -1,6 +1,6 @@
 # Native engine sources and licensing
 
-Iskrio 2.9.3 links dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.9. Its GPL-enabled native engine requires the combined distributed application to comply with GPL version 3. Iskrio-authored source files retain the original MIT grant, which is GPL-compatible; native dependencies and fonts retain their own notices. The application source is supplied in this repository. The GPL text is in COPYING-GPL-3.0.txt and the app's license screen. Native dependency notices are bundled under assets/licenses/ffmpeg and in the upstream AAR resources.
+Iskrio 2.9.4 links dev.ffmpegkit-maintained:ffmpeg-kit-full-gpl:8.1.9. Its GPL-enabled native engine requires the combined distributed application to comply with GPL version 3. Iskrio-authored source files retain the original MIT grant, which is GPL-compatible; native dependencies and fonts retain their own notices. The application source is supplied in this repository. The GPL text is in COPYING-GPL-3.0.txt and the app's license screen. Native dependency notices are bundled under assets/licenses/ffmpeg and in the upstream AAR resources.
 
 The matching native wrapper, JNI code, Android build scripts, source version pins and patches are available in the pinned upstream source archive below. Binary releases must also retain corresponding native source access; this source-only package does not attach a new native source bundle. This is the upstream v8.1.9-lts-android source archive, not a claim of a byte-reproducible native rebuild.
 
