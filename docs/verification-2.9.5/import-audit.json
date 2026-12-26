@@ -1,0 +1,470 @@
+{
+  "version": "2.9.5",
+  "versionCode": 28,
+  "recordedUtc": "2026-12-26T11:44:03.975917+00:00",
+  "environment": "Pixel 4 x86_64 Android API 37 emulator; no physical phone used",
+  "jvm": {
+    "tests": 108,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "javascriptSuites": 9,
+  "lint": {
+    "debugErrors": 0,
+    "releaseErrors": 0,
+    "existingWarningsPerVariant": 16
+  },
+  "native": [
+    {
+      "case": "faults",
+      "result": {
+        "completeDownload": {
+          "videoStreams": 1,
+          "audioStreams": 1,
+          "decodedBytes": 612608,
+          "audioRms": 0.08800948766194866
+        },
+        "unsolicitedPartialRejected": true,
+        "playlistClassifiedBeforeSniffing": true,
+        "shortPartialClassifiedBeforeSniffing": true,
+        "rateLimitSingleRequest": true,
+        "retryCancellation": true,
+        "expiredUrlRejectedBeforeTransfer": true,
+        "youtubeRedirectHostRestricted": true,
+        "cleanup": true
+      }
+    },
+    {
+      "case": "ranges",
+      "result": {
+        "http503AndInterruptedRangeResume": true,
+        "requests": 5,
+        "verifiedBytes": 9437237,
+        "lowStorage": true,
+        "sizeLimit": true,
+        "slowTransferCancellation": true,
+        "parallelCallsOverlapAndAllCancel": true,
+        "temporaryCleanup": true
+      }
+    },
+    {
+      "case": "youtube-video",
+      "result": {
+        "host": "www.youtube.com",
+        "audioOnly": false,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 744413,
+        "mime": "video/mp4",
+        "decode": {
+          "videoStreams": 1,
+          "audioStreams": 1,
+          "decodedBytes": 36079616,
+          "audioRms": 0.06356303223594079
+        },
+        "localImport": true,
+        "importedDurationMs": 18934,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 94095
+      }
+    },
+    {
+      "case": "youtube-audio",
+      "result": {
+        "host": "youtu.be",
+        "audioOnly": true,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 309288,
+        "mime": "video/mp4",
+        "decode": {
+          "videoStreams": 0,
+          "audioStreams": 1,
+          "decodedBytes": 3362816,
+          "audioRms": 0.06356303223594079
+        },
+        "localImport": true,
+        "importedDurationMs": 19063,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 55073
+      }
+    },
+    {
+      "case": "x-original",
+      "result": {
+        "host": "x.com",
+        "audioOnly": false,
+        "status": "external-or-source-failure",
+        "category": "FORMAT",
+        "message": "No downloadable media was found for this post. Try a direct media link.",
+        "diagnostic": "category=FORMAT stage=metadata http=0 host=x.com previousHttp=403",
+        "elapsedMs": 12187
+      }
+    },
+    {
+      "case": "x-canonical",
+      "result": {
+        "host": "x.com",
+        "audioOnly": false,
+        "status": "external-or-source-failure",
+        "category": "FORMAT",
+        "message": "No downloadable media was found for this post. Try a direct media link.",
+        "diagnostic": "category=FORMAT stage=metadata http=0 host=x.com previousHttp=403",
+        "elapsedMs": 10886
+      }
+    },
+    {
+      "case": "x-public",
+      "result": {
+        "host": "x.com",
+        "audioOnly": false,
+        "resolver": "x-extractor",
+        "options": 3,
+        "bytes": 4316144,
+        "mime": "video/mp4",
+        "decode": {
+          "videoStreams": 1,
+          "audioStreams": 1,
+          "decodedBytes": 887449600,
+          "audioRms": 0.05452754391384343
+        },
+        "localImport": true,
+        "importedDurationMs": 21321,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 44346
+      }
+    },
+    {
+      "case": "tenor",
+      "result": {
+        "host": "tenor.com",
+        "audioOnly": false,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 1582187,
+        "mime": "image/gif",
+        "frames": 24,
+        "durationMs": 1200,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 6426
+      }
+    },
+    {
+      "case": "giphy",
+      "result": {
+        "host": "giphy.com",
+        "audioOnly": false,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 59807,
+        "mime": "image/gif",
+        "frames": 6,
+        "durationMs": 480,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 3894
+      }
+    },
+    {
+      "case": "direct-gif",
+      "result": {
+        "host": "media.giphy.com",
+        "audioOnly": false,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 59807,
+        "mime": "image/gif",
+        "frames": 6,
+        "durationMs": 480,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 2156
+      }
+    },
+    {
+      "case": "direct-mp4",
+      "result": {
+        "host": "interactive-examples.mdn.mozilla.net",
+        "audioOnly": false,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 1128375,
+        "mime": "video/mp4",
+        "decode": {
+          "videoStreams": 1,
+          "audioStreams": 1,
+          "decodedBytes": 117610560,
+          "audioRms": 0
+        },
+        "localImport": true,
+        "importedDurationMs": 5005,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 7520
+      }
+    },
+    {
+      "case": "direct-webm",
+      "result": {
+        "host": "interactive-examples.mdn.mozilla.net",
+        "audioOnly": false,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 554058,
+        "mime": "video/webm",
+        "decode": {
+          "videoStreams": 1,
+          "audioStreams": 1,
+          "decodedBytes": 117531840,
+          "audioRms": 0
+        },
+        "localImport": true,
+        "importedDurationMs": 5059,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 5432
+      }
+    },
+    {
+      "case": "direct-image",
+      "result": {
+        "host": "www.gstatic.com",
+        "audioOnly": false,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 30320,
+        "mime": "image/webp",
+        "width": 550,
+        "height": 368,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 1402
+      }
+    },
+    {
+      "case": "x-audio",
+      "result": {
+        "host": "x.com",
+        "audioOnly": true,
+        "resolver": "x-extractor",
+        "options": 3,
+        "bytes": 349455,
+        "sourceBytes": 4316144,
+        "receivedBytes": 354705,
+        "mime": "video/mp4",
+        "decode": {
+          "videoStreams": 0,
+          "audioStreams": 1,
+          "decodedBytes": 4096000,
+          "audioRms": 0.05452754391384343
+        },
+        "localImport": true,
+        "importedDurationMs": 21333,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 17000
+      }
+    },
+    {
+      "case": "direct-audio",
+      "result": {
+        "host": "interactive-examples.mdn.mozilla.net",
+        "audioOnly": true,
+        "resolver": "existing-public-route",
+        "options": 1,
+        "bytes": 165024,
+        "sourceBytes": 1128375,
+        "receivedBytes": 166078,
+        "mime": "video/mp4",
+        "decode": {
+          "videoStreams": 0,
+          "audioStreams": 1,
+          "decodedBytes": 970752,
+          "audioRms": 0
+        },
+        "localImport": true,
+        "importedDurationMs": 5056,
+        "status": "downloaded-and-decoded",
+        "connectionsAfterClose": 0,
+        "elapsedMs": 5964
+      }
+    }
+  ],
+  "reportedXResponseShapes": [
+    {
+      "id": "2135563291535585772",
+      "dataKeys": [
+        "tweetResult"
+      ],
+      "resultKeys": [],
+      "type": null,
+      "reason": null,
+      "legacyKeys": [],
+      "mediaCount": 0
+    },
+    {
+      "id": "1575560063510810624",
+      "dataKeys": [
+        "tweetResult"
+      ],
+      "resultKeys": [
+        "__typename",
+        "core",
+        "edit_control",
+        "is_translatable",
+        "legacy",
+        "rest_id",
+        "unmention_data",
+        "views"
+      ],
+      "type": "Tweet",
+      "reason": null,
+      "legacyKeys": [
+        "bookmark_count",
+        "bookmarked",
+        "conversation_id_str",
+        "created_at",
+        "display_text_range",
+        "entities",
+        "extended_entities",
+        "favorite_count",
+        "favorited",
+        "full_text",
+        "id_str",
+        "is_quote_status",
+        "lang",
+        "possibly_sensitive",
+        "possibly_sensitive_editable",
+        "quote_count",
+        "reply_count",
+        "retweet_count",
+        "retweeted",
+        "user_id_str"
+      ],
+      "mediaCount": 1
+    }
+  ],
+  "officialEmbedChecks": [
+    {
+      "case": "oembed-0",
+      "http": 404,
+      "contentType": "text/html;charset=utf-8",
+      "bytes": 3656,
+      "responseDate": "Sat, 26 Dec 2026 11:41:40 GMT",
+      "elapsedMs": 703,
+      "inlineVideoReferences": 0
+    },
+    {
+      "case": "syndication-embed-headers-0",
+      "http": 403,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 22,
+      "responseDate": "Sat, 26 Dec 2026 11:41:40 GMT",
+      "elapsedMs": 421,
+      "keys": [
+        "error"
+      ],
+      "mediaCount": 0,
+      "error": "Forbidden."
+    },
+    {
+      "case": "official-embed-0",
+      "http": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 429,
+      "responseDate": "Sat, 26 Dec 2026 11:41:40 GMT",
+      "elapsedMs": 157,
+      "inlineVideoReferences": 0
+    },
+    {
+      "case": "oembed-1",
+      "http": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 1130,
+      "responseDate": "Sat, 26 Dec 2026 11:41:41 GMT",
+      "elapsedMs": 593,
+      "keys": [
+        "url",
+        "author_name",
+        "author_url",
+        "html",
+        "width",
+        "height",
+        "type",
+        "cache_age",
+        "provider_name",
+        "provider_url",
+        "version"
+      ],
+      "mediaCount": 0
+    },
+    {
+      "case": "syndication-embed-headers-1",
+      "http": 403,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 22,
+      "responseDate": "Sat, 26 Dec 2026 11:41:40 GMT",
+      "elapsedMs": 343,
+      "keys": [
+        "error"
+      ],
+      "mediaCount": 0,
+      "error": "Forbidden."
+    },
+    {
+      "case": "official-embed-1",
+      "http": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 429,
+      "responseDate": "Sat, 26 Dec 2026 11:41:41 GMT",
+      "elapsedMs": 204,
+      "inlineVideoReferences": 0
+    }
+  ],
+  "engine": {
+    "version": "2026.12.12",
+    "source": "https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12",
+    "asset": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp",
+    "sha256": "64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf",
+    "bytes": 3080686
+  },
+  "sourceHashes": {
+    "app/build.gradle": "a0a556d4694b72371c0e8351081cb4d082e83cdb6666fa28b5aeb0e40f2135c2",
+    "app/src/androidTest/java/sk/iskrio/studio/ImportAuditChecks.java": "6b9181aca1c2d77ea73856be08d9ed18ff8ecd868df81e0389ccc7fcd24129fc",
+    "app/src/androidTest/java/sk/iskrio/studio/OfflineMediaTest.java": "98d212e09e1786547ca3fdad320b04e2e225e332e1883239be6297ea569f4170",
+    "app/src/androidTest/java/sk/iskrio/studio/OverlayExportChecks.java": "167923b29dcad8b77666d56b42102a44869901d74d0a271cc629825ae5e2dfde",
+    "app/src/main/java/sk/iskrio/studio/ExtractorProxy.java": "9c5918787905dbff88bfd918c23109007d02b1777057e41d4193d8654cb9f22f",
+    "app/src/main/java/sk/iskrio/studio/ImportFailure.java": "aeed730c3f83b36f225665612f3c6abdf69ed3e3d2068057db0264665b7d44b5",
+    "app/src/main/java/sk/iskrio/studio/ImportTransport.java": "5ab7030009ea6f696c250a864ff6199765b067dcb4f111f930c204a9c1c96c16",
+    "app/src/main/java/sk/iskrio/studio/LinkImporter.java": "dfe90ec65ec3228bdee2362b23569fee950d6c571e7726c563f4470c0a2b4502",
+    "app/src/main/java/sk/iskrio/studio/MainActivity.java": "cb4e8fb2b103fe5ae17fdcca12746623b31455f4dcfbb8bc7ad9beb462878d9f",
+    "app/src/main/java/sk/iskrio/studio/PageMediaResolver.java": "1382e5ffe52389bafdf52ec61f14d9ea1efccd0d244ea77ca8fab6c753ff88d5",
+    "app/src/main/java/sk/iskrio/studio/XMedia.java": "1039f46c9e750554eb06d173f0263000477b94af8aa4c0d7160b3e96cdab8985",
+    "app/src/main/java/sk/iskrio/studio/YouTubeExtractor.java": "4f7dde907c70e1cfe8df785b7b061691a9b3ff42f97f845a93a7d3549fb2d0ca",
+    "app/src/main/java/sk/iskrio/studio/YouTubeUrl.java": "5338bfdc89c9c91a087ebc4eef6c301a29833808d42437ccae601f3e4ffeb36e",
+    "app/src/main/res/raw/ytdlp": "64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf",
+    "app/src/test/java/sk/iskrio/studio/ImportFailureTest.java": "3d528f0ae7637e78cff9bf1aacad598298d9ae74a3f793efc902fa5870274f94",
+    "app/src/test/java/sk/iskrio/studio/ImportTransportTest.java": "a10bc226831d98392c12fc6ac3bf187ed22b8e51110ee7722ba3c047a1e8811b",
+    "app/src/test/java/sk/iskrio/studio/LinkResolutionTest.java": "455469240055744d8d8c4573b142b8fc3161fc5c82b3097ff99bff56c2cb0cb4",
+    "app/src/test/java/sk/iskrio/studio/PageMediaResolverTest.java": "42fdbe67d6e11872ce0919d3ff506a51783b183f4e0186cad58f0843771d2e38",
+    "app/src/test/java/sk/iskrio/studio/XMediaTest.java": "8d9e466e0308a9a6928e41f69a00d3cea0887428e3e572df446efa4772c917d4",
+    "app/src/test/java/sk/iskrio/studio/YouTubeUrlTest.java": "44d9d630a757dd5736096a789f2d7b40418359a5b295d313bc44ddbcbff0cf68",
+    "docs/ytdlp-assets.json": "c12955dd375e65db7cdc4b4fe8f77b035e541a3734342d8eade9a8d82db5bf29"
+  },
+  "limits": "Live availability and network timing are not deterministic; no speed multiplier or arbitrary platform/phone guarantee is claimed.",
+  "release": {
+    "version": "2.9.5",
+    "versionCode": 28,
+    "originalSignerRetained": true,
+    "debuggable": false,
+    "bytes": 125952945,
+    "sha256": "d9277dbafba2e1165ecfbc8e95d52ca8e3fe433e8a5c49ba514cb92068f5f632",
+    "pinnedEngineMatchesApk": true,
+    "engineApkEntry": "res/Nc"
+  }
+}

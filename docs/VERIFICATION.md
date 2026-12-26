@@ -1,4 +1,12 @@
-# Current verification — 2.9.4
+# Current verification — 2.9.5
+
+108 JVM tests, all nine JavaScript suites, debug/instrumentation assembly and signed release assembly passed. Debug/release lint each reported zero errors and the existing 16 warnings. The release retains the original certificate, has debugging disabled and contains the pinned yt-dlp resource with the expected SHA-256.
+
+Fifteen native audit cases completed: two synthetic transport fault groups, eleven downloaded-and-decoded public media cases (seven also entered local editor storage), and two explicitly unsuccessful forms of the supplied X post. Working cases covered X video/audio-only, YouTube video/audio-only, Tenor/Giphy GIFs, direct MP4/WebM/GIF/WebP and indexed audio-only import. The unavailable original post is not counted as a working download. No new permissions or platform adapters were added; physical ARM64 coverage remains pending.
+
+See [the audit](IMPORT-AUDIT-2.9.5.md) and [results/source hashes](verification-2.9.5/import-audit.json). Earlier checks below are historical.
+
+# Historical verification — 2.9.4
 
 83 JVM tests and all nine JavaScript suites passed. Debug/release lint report zero errors and the existing 16 warnings. Debug assembly, release compilation and signed release assembly passed. The release APK retains the original release certificate and has debugging disabled. Runtime source in this update is byte-identical to the tested development project.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.9.5
+
+- Add a first-party-host-restricted maintained X metadata fallback while retaining syndication, quality choices and audio grouping. Pin the verified official yt-dlp 2026.12.12 resource; keep the existing Android wrapper.
+- Correct access/extraction/network error categories and redact diagnostic details; HTTP 403 alone no longer implies private content or login.
+- Route redirected YouTube links correctly, accept trailing-slash short links and fix generic HTML/streaming metadata MIME handling.
+- Respect rate limiting and Retry-After, reject partial-resource success, refresh expired YouTube metadata at most once and preserve known audio, FPS and quality.
+- Harden proxy address fallback, cancellation races and YouTube media redirect policy without adding dependencies or permissions.
+- Add deterministic/native import regressions and actual public video, audio-only, GIF and image download/decode/local-import checks. See IMPORT-AUDIT-2.9.5.md for coverage and the unresolved supplied X post.
+
 ## 2.9.4
 
 - Process static text, sticker and image overlay pixels once and repeat the prepared frame only during the layer timing window. Bound animated PNG inputs to the project duration.

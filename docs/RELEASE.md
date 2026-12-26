@@ -1,6 +1,6 @@
 # Building signed releases
 
-Version 2.9.4 uses versionCode 27. Release builds explicitly disable application/JNI debugging; WebView remote debugging is enabled only in debug builds. Debug builds remain available for development. This source package does not contain a signed APK or private signing material.
+Version 2.9.5 uses versionCode 28. Release builds explicitly disable application/JNI debugging; WebView remote debugging is enabled only in debug builds. Debug builds remain available for development. This source package does not contain a signed APK or private signing material.
 
 ## Local Windows signing setup
 
@@ -30,3 +30,5 @@ Android Studio's **Generate Signed Bundle / APK** flow is also supported through
 Check the APK signature, release certificate and `debuggable` flag before publishing. A debug APK and a release APK signed with different keys cannot update each other normally. Export projects/library first, uninstall the old debug app, install the release APK and restore the backup. Future release updates must use this same private release key and a higher versionCode.
 
 The full application remains GPL version 3 when distributed with the GPL-enabled native engine; retain matching source access and notices. This packaging change does not establish compatibility with every physical device or media file.
+
+For the prepared 2.9.5 update, follow [the release checklist](RELEASE-2.9.5.md).

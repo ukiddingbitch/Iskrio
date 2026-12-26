@@ -7,7 +7,13 @@ bash ./gradlew testDebugUnitTest compileDebugJavaWithJavac lintDebug
 node tools/test-js.mjs
 ```
 
-Use gradlew.bat on Windows. The clean source copy was checked without local.properties by supplying the SDK through ANDROID_HOME. Current source passes 83 JVM tests and nine dependency-free JavaScript suites. Debug/release lint on the development project reports zero errors and 16 warnings; debug assembly and release Java compilation passed. Debug tests require no private release credentials.
+Use gradlew.bat on Windows. The clean source copy was checked without local.properties by supplying the SDK through ANDROID_HOME. Current source passes 108 JVM tests and nine dependency-free JavaScript suites. Debug/release lint on the development project reports zero errors and 16 warnings; debug assembly and release Java compilation passed. Debug tests require no private release credentials.
+
+## Recorded native checks — 2.9.5
+
+108 JVM tests and all nine JavaScript suites passed. Fifteen native audit cases completed: two deterministic fault groups, eleven real downloaded-and-decoded media cases, and two explicitly unsuccessful forms of the now-unavailable reported X post. Seven video/audio cases also passed local editor import. An instrumentation process completing successfully is not by itself a successful platform download.
+
+`import-faults` and `transfer-faults` use deterministic synthetic fixtures. `import-live` with `mediaUrl=<public HTTPS URL>` performs real resolution/download/decode/import; `import-audio-live` selects audio only. Live modes intentionally contact the source and belong on a disposable emulator. They delete their downloaded media. See IMPORT-AUDIT-2.9.5.md and verification-2.9.5/import-audit.json for provenance, exact results and physical-device limits. Prior checks below were not repeated as a full camera/OCR/device matrix.
 
 ## Recorded native checks — 2.9.4
 

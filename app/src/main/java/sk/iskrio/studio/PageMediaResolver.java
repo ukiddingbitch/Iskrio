@@ -31,8 +31,8 @@ final class PageMediaResolver {
             try{resolver.json(new JSONTokener(data).nextValue(),0);}catch(JSONException ignored){}
         }
         for(Element video:doc.select("video")){
-            resolver.declaresVideo=true;resolver.add(video.attr("src"),"video",80);
-            for(Element source:video.select("source"))if(!source.attr("type").contains("html"))resolver.add(source.attr("src"),"video",80);
+            resolver.declaresVideo=true;if(!unsupportedType(video.attr("type")))resolver.add(video.attr("src"),"video",80);
+            for(Element source:video.select("source"))if(!unsupportedType(source.attr("type")))resolver.add(source.attr("src"),"video",80);
         }
         for(Element link:doc.select("link[rel=image_src]"))resolver.add(link.attr("href"),"image",20);
         for(Element link:doc.select("a[download][href]")){String href=link.attr("href");String kind=kind(href,"");if(!kind.isEmpty())resolver.add(href,kind,60);}
@@ -49,11 +49,11 @@ final class PageMediaResolver {
             if(property.equals("og:video")||property.equals("og:video:url")||property.equals("og:video:secure_url")||property.equals("twitter:player:stream")){
                 declaresVideo=true;Element next=element.nextElementSibling();String type="";
                 for(int i=0;i<6&&next!=null;i++,next=next.nextElementSibling()){
-                    String key=next.hasAttr("property")?next.attr("property"):next.attr("name");
-                    if(key.equals("og:video")||key.equals("og:video:url")||key.equals("twitter:player:stream"))break;
+                    String key=(next.hasAttr("property")?next.attr("property"):next.attr("name")).toLowerCase(Locale.ROOT);
+                    if(key.equals("og:video")||key.equals("og:video:url")||key.equals("og:video:secure_url")||key.equals("twitter:player:stream"))break;
                     if(key.equals("og:video:type")||key.equals("twitter:player:stream:content_type")){type=next.attr("content");break;}
                 }
-                if(!type.toLowerCase(Locale.ROOT).contains("html"))add(element.attr("content"),"video",100);
+                if(!unsupportedType(type))add(element.attr("content"),"video",100);
             }else if(property.equals("og:image")||property.equals("og:image:url")||property.equals("og:image:secure_url")||property.equals("twitter:image")||property.equals("twitter:image:src")){
                 String url=element.attr("content");boolean card=property.startsWith("twitter:");add(url,"image",kind(url,"image").equals("gif")?(card?60:100):(card?15:70));
             }
@@ -91,6 +91,7 @@ final class PageMediaResolver {
         List<Media> result=new ArrayList<>();for(Media media:all)if(media.kind.equals(best.kind)&&media.score>=best.score-5&&result.size()<16)result.add(media);
         return result;
     }
+    private static boolean unsupportedType(String type){String t=type.toLowerCase(Locale.ROOT);return t.contains("html")||t.contains("mpegurl")||t.contains("dash+xml");}
     private static String value(Object value){if(value instanceof String)return (String)value;if(value instanceof JSONObject)return ((JSONObject)value).optString("@id","");return "";}
     private static boolean small(String value){try{int number=Integer.parseInt(value);return number>0&&number<64;}catch(Exception ignored){return false;}}
     private static String kind(String value,String hint){

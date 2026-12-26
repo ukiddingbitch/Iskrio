@@ -106,7 +106,7 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
         if(task.isCancelled()||failure instanceof CancellationException){js("nativeCancelled","link");return;}
         if(failure instanceof IllegalArgumentException){error(failure.getMessage());return;}
         if(failure instanceof javax.net.ssl.SSLException){error("A secure connection could not be verified.");return;}
-        android.util.Log.w("Iskrio","Link import failed: "+failure.getClass().getSimpleName());
+        android.util.Log.w("Iskrio","Link import failed: "+ImportFailure.diagnostic(failure)+" extractor="+YouTubeExtractor.VERSION);
         error(ImportFailure.message(failure));
     }
     final class Bridge {
@@ -123,7 +123,7 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
         @JavascriptInterface public void resolveLink(String source,String token){
             LinkImporter task=beginLink();if(task==null)return;
             worker.execute(()->{try{
-                JSONObject result=task.resolve(source,token);task.close();if(task.isCancelled())throw new CancellationException();
+                JSONObject result=task.resolve(MainActivity.this,source,token);task.close();if(task.isCancelled())throw new CancellationException();
                 if(linkImport.compareAndSet(task,null))js(result.has("postId")?"nativeLinkPostId":"nativeLinkOptions",result);
             }catch(Throwable e){linkFailure(task,e);}finally{task.close();}});
         }
